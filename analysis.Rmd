@@ -1,0 +1,666 @@
+---
+title: "ALZ-ADHD rg"
+author: "Müberra Karakaya"
+date: "2026-09-12"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r cars}
+summary(cars)
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+plot(pressure)
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
+
+## Kritik Uyarılar
+
+### ⚠️ AD Heritability in rg Context
+LDSC `--rg` analizinde, AD'nin heritability tahmini **0.0072 (SE = 0.05)** olarak çıktı — standalone analizdeki 0.0672'den çok farklı. Intercept = 1.15 ve Ratio = 0.88 çıktı. Bu, AD'nin iki dosyanın kesişimindeki SNP setinde (HapMap3, ~1.1M SNP) **yeterli sinyal içermediğini** gösterir. Sonuç olarak rg tahmini (0.11) teknik olarak doğrudur ancak dikkatli yorumlanmalıdır.
+
+### ⚠️ Turkish Locale Sorunu
+macOS'in Türkçe locale'i, awk'ta ondalık ayracı virgül olarak bekler. Tüm `awk` komutlarına `LC_ALL=C` eklenmiştir.
+
+
+# AD
+# Terminal
+## AD GWAS verilerinin dbSNP varyantlarıyla rsID eşlemesi yap ve bir rsID li AD GWAS dosyası oluştur.
+
+- bash -
+
+cd ~/Desktop/mr_project/data
+gzcat ad_gwas.txt.gz | tail -n +2 | \
+  awk 'BEGIN{OFS="\t"} 
+       $1 ~ /^[0-9]+$/ && $1+0 >= 1 && $1+0 <= 22 &&
+       $7 > 0.01 && $7 < 0.99 &&
+       $5 != "NA" && $6 != "NA" && $6+0 > 0 &&
+       length($3) == 1 && length($4) == 1 &&
+       toupper($3) ~ /^[ACGT]$/ && toupper($4) ~ /^[ACGT]$/ &&
+       toupper($3) != toupper($4)
+       {print $1":"$2}' | \
+  sort -u > ad_positions.txt
+
+wc -l ad_positions.txt
+head -3 ad_positions.txt
+
+-- result
+12178748 ad_positions.txt
+1:100000012
+1:10000006
+1:100000827
+---
+
+- bash -
+gzcat ad_gwas.txt.gz | tail -n +2 | \
+  LC_ALL=C awk '$1+0 >= 1 && $1+0 <= 22 && $7+0 > 0.01 && $7+0 < 0.99 && $6+0 > 0 && length($3) == 1 && length($4) == 1 && toupper($3) ~ /^[ACGT]$/ && toupper($4) ~ /^[ACGT]$/ && toupper($3) != toupper($4) {print $1":"$2}' | \
+  sort -u > ad_positions.txt
+  
+wc -l ad_positions.txt
+head -3 ad_positions.txt
+ls -lh ad_positions.txt
+
+ --result
+ 9725379 ad_positions.txt
+1:100000012
+1:100000827
+1:100000843
+--
+
+- bash -
+
+time awk -F'\t' 'NR==FNR {wanted[$1]; next}
+                 ($1":"$2) in wanted {print $0}' \
+    ad_positions.txt dbsnp_rsid.tsv > dbsnp_for_ad.tsv
+
+wc -l dbsnp_for_ad.tsv
+ls -lh dbsnp_for_ad.tsv
+head -3 dbsnp_for_ad.tsv
+
+-- result
+ 9279690 dbsnp_for_ad.tsv
+1	108929	rs62642118
+1	135195	rs554762511
+1	136113	rs546872994
+---
+
+## rsID gwas İle QC yapılmış AD GWAS dosyasını eşleme
+
+```{r}
+library(data.table)
+setwd("~/Desktop/mr_project")
+
+# 1. Filtered dbSNP yükle
+cat("Loading dbSNP for AD...\n")
+dbsnp <- fread("data/dbsnp_for_ad.tsv",
+               header = FALSE,
+               col.names = c("CHROM", "POS", "rsID"),
+               nThread = 4)
+cat("dbSNP rows:", nrow(dbsnp), "\n")
+
+dbsnp$CHROM <- as.character(dbsnp$CHROM)
+dbsnp$POS   <- as.integer(dbsnp$POS)
+dbsnp$key   <- paste(dbsnp$CHROM, dbsnp$POS, sep = ":")
+
+# Multi-allelic olabilir, key bazlı dedup
+dbsnp <- dbsnp[!duplicated(dbsnp$key), ]
+dbsnp <- dbsnp[, c("key", "rsID")]
+cat("Unique positions:", nrow(dbsnp), "\n")
+cat("RAM:", round(object.size(dbsnp)/1e9, 2), "GB\n\n")
+
+# 2. AD GWAS yükle
+alz <- fread("data/ad_gwas.txt.gz")
+cat("Raw AD SNPs:", nrow(alz), "\n")
+
+# 3. Tip dönüşümü
+alz$chromosome         <- as.character(alz$chromosome)
+alz$base_pair_location <- as.integer(alz$base_pair_location)
+alz$beta               <- as.numeric(as.character(alz$beta))
+alz$standard_error     <- as.numeric(as.character(alz$standard_error))
+alz$p_value            <- as.numeric(as.character(alz$p_value))
+alz$effect_allele      <- toupper(alz$effect_allele)
+alz$other_allele       <- toupper(alz$other_allele)
+
+# 4. Key + merge
+alz$key <- paste(alz$chromosome, alz$base_pair_location, sep = ":")
+
+alz <- merge(alz, dbsnp, by = "key", all.x = FALSE, sort = FALSE)
+cat("After merge:", nrow(alz), "\n")
+
+# 5. rsID dedup
+alz <- alz[!duplicated(alz$rsID), ]
+cat("After dedup:", nrow(alz), "\n\n")
+
+# 6. Z-skoru
+alz$zscore <- alz$beta / alz$standard_error
+alz <- alz[is.finite(alz$zscore), ]
+
+# 7. LDSC formatı
+ldsc_alz <- data.table(
+  SNP = alz$rsID,
+  A1  = alz$effect_allele,
+  A2  = alz$other_allele,
+  N   = alz$Neffective,
+  Z   = alz$zscore,
+  P   = alz$p_value
+)
+
+# 8. Strand-ambiguous temizle
+is_ambig <- function(a1, a2) {
+  (a1=="A" & a2=="T") | (a1=="T" & a2=="A") |
+  (a1=="C" & a2=="G") | (a1=="G" & a2=="C")
+}
+ldsc_alz$ambig <- is_ambig(ldsc_alz$A1, ldsc_alz$A2)
+ldsc_alz <- ldsc_alz[ldsc_alz$ambig == FALSE, ]
+ldsc_alz$ambig <- NULL
+
+# 9. Kaydet
+fwrite(ldsc_alz, "ldsc/alz_ldsc_rs.txt",
+       sep = " ", quote = FALSE, na = "NA")
+
+cat("===== AD SUMMARY =====\n")
+cat("Final SNPs:", nrow(ldsc_alz), "\n")
+cat("N median:", median(ldsc_alz$N, na.rm=TRUE), "\n")
+cat("Z mean/sd:", round(mean(ldsc_alz$Z),4), "/", round(sd(ldsc_alz$Z),4), "\n")
+print(table(ldsc_alz$A1, ldsc_alz$A2))
+
+rm(alz, dbsnp); gc()
+```
+
+```{r}
+# ==============================================
+# AD Manhattan Plot
+# ==============================================
+library(data.table)
+library(qqman)
+setwd("~/Desktop/mr_project")
+
+dir.create("figures", showWarnings = FALSE)
+cat("Loading AD GWAS for plotting...\n")
+alz_plot <- fread("data/ad_gwas.txt.gz",
+                  select = c("chromosome", "base_pair_location", 
+                             "p_value", "SNPID"))
+
+cat("Raw SNPs:", nrow(alz_plot), "\n")
+
+# Temizlik
+alz_plot <- alz_plot[!is.na(p_value) & p_value > 0 & p_value <= 1]
+alz_plot$chromosome         <- as.integer(alz_plot$chromosome)
+alz_plot$base_pair_location <- as.integer(alz_plot$base_pair_location)
+
+# Sadece otozomal
+alz_plot <- alz_plot[chromosome %in% 1:22]
+
+# Hız için p < 0.01 filtresi
+alz_plot <- alz_plot[p_value < 0.01]
+cat("After p<0.01 filter:", nrow(alz_plot), "\n")
+
+# Manhattan plot
+png("figures/AD_manhattan.png", width = 1400, height = 600, res = 120)
+manhattan(alz_plot,
+          chr    = "chromosome",
+          bp     = "base_pair_location",
+          p      = "p_value",
+          snp    = "SNPID",
+          main   = "Alzheimer GWAS - Manhattan Plot",
+          col    = c("purple4", "skyblue2"),
+          suggestiveline    = -log10(1e-5),
+          genomewideline    = -log10(5e-8),
+          chrlabs           = c(1:22),
+          ylab   = expression(-log[10](italic(p))),
+          xlab   = "Chromosome")
+dev.off()
+
+cat("Saved: figures/AD_manhattan.png\n")
+```
+
+
+```{r}
+# ============================================================
+# AD QQ Plot
+# ============================================================
+cat("Generating AD QQ plot...\n")
+
+# Tüm p-değerlerini kullan (filtresiz - QQ için tüm dağılım lazım)
+qq_data <- fread("data/ad_gwas.txt.gz",
+                 select = c("p_value"))
+qq_data <- qq_data[!is.na(p_value) & p_value > 0 & p_value <= 1]
+
+cat("QQ plot SNPs:", nrow(qq_data), "\n")
+
+png("figures/AD_qq.png", width = 800, height = 800, res = 120)
+qq(qq_data$p_value,
+   main = "Alzheimer GWAS - Q-Q Plot",
+   xlab = expression(Expected~-log[10](italic(p))),
+   ylab = expression(Observed~-log[10](italic(p))),
+   pch  = 20,
+   cex  = 0.3,
+   col  = "brown4")
+dev.off()
+
+cat("Saved: figures/AD_qq.png\n")
+
+rm(qq_data, alz_plot); gc()
+```
+
+
+
+```{r}
+summary(ldsc_alz$N)
+hist(ldsc_alz$N, breaks = 50, main = "N distribution")
+```
+
+
+
+# ADHD 
+Terminal
+- bash -
+head -1 adhd_gwas.meta
+
+-- result
+CHR SNP BP A1 A2 FRQ_A_38691 FRQ_U_186843 INFO OR SE P Direction Nca Nco
+--
+
+```{r}
+library(data.table)
+setwd("~/Desktop/mr_project")
+
+# 1. ADHD yükle
+adhd <- fread("data/adhd_gwas.meta")
+cat("Raw ADHD SNPs:", nrow(adhd), "\n")
+cat("Columns:", paste(names(adhd), collapse=", "), "\n\n")
+
+# 2. Beta, Z, N hesapla
+adhd$BETA <- log(adhd$OR)
+adhd$Z    <- adhd$BETA / adhd$SE
+adhd$N    <- adhd$Nca + adhd$Nco
+
+# 3. QC - INFO
+adhd <- adhd[!is.na(adhd$INFO) & adhd$INFO > 0.9, ]
+cat("After INFO filter:", nrow(adhd), "\n")
+
+# 4. QC - MAF (FRQ_A_38691 kullan)
+adhd <- adhd[!is.na(adhd$FRQ_A_38691) & 
+             adhd$FRQ_A_38691 > 0.01 & 
+             adhd$FRQ_A_38691 < 0.99, ]
+cat("After MAF filter:", nrow(adhd), "\n")
+
+# 5. QC - Beta/SE/Z geçerlilik
+adhd <- adhd[is.finite(adhd$Z) & !is.na(adhd$SE) & adhd$SE > 0, ]
+cat("After Z filter:", nrow(adhd), "\n")
+
+# 6. QC - Alel (SNP-only)
+adhd <- adhd[
+  !is.na(adhd$A1) & !is.na(adhd$A2) &
+  nchar(adhd$A1) == 1 & nchar(adhd$A2) == 1 &
+  toupper(adhd$A1) %in% c("A","C","G","T") &
+  toupper(adhd$A2) %in% c("A","C","G","T") &
+  toupper(adhd$A1) != toupper(adhd$A2)
+]
+adhd$A1 <- toupper(adhd$A1)
+adhd$A2 <- toupper(adhd$A2)
+cat("After allele filter:", nrow(adhd), "\n")
+
+# 7. rsID dedup
+adhd <- adhd[!duplicated(adhd$SNP), ]
+cat("After rsID dedup:", nrow(adhd), "\n\n")
+
+# 8. LDSC formatı
+ldsc_adhd <- data.table(
+  SNP = adhd$SNP,
+  A1  = adhd$A1,
+  A2  = adhd$A2,
+  N   = adhd$N,
+  Z   = adhd$Z,
+  P   = adhd$P
+)
+
+# 9. Strand-ambiguous temizle
+is_ambig <- function(a1, a2) {
+  (a1=="A" & a2=="T") | (a1=="T" & a2=="A") |
+  (a1=="C" & a2=="G") | (a1=="G" & a2=="C")
+}
+ldsc_adhd$ambig <- is_ambig(ldsc_adhd$A1, ldsc_adhd$A2)
+ldsc_adhd <- ldsc_adhd[ldsc_adhd$ambig == FALSE, ]
+ldsc_adhd$ambig <- NULL
+
+# 10. Kaydet
+fwrite(ldsc_adhd, "ldsc/adhd_ldsc_rs.txt",
+       sep = " ", quote = FALSE, na = "NA")
+
+cat("===== ADHD SUMMARY =====\n")
+cat("Final SNPs:", nrow(ldsc_adhd), "\n")
+cat("N median:", median(ldsc_adhd$N, na.rm=TRUE), "\n")
+cat("Z mean/sd:", round(mean(ldsc_adhd$Z),4), "/", round(sd(ldsc_adhd$Z),4), "\n")
+print(table(ldsc_adhd$A1, ldsc_adhd$A2))
+
+rm(adhd); gc()
+```
+
+```{r}
+# ============================================================
+# ADHD Manhattan Plot
+# ============================================================
+cat("Loading ADHD GWAS for plotting...\n")
+
+adhd_plot <- fread("data/adhd_gwas.meta",
+                   select = c("CHR", "BP", "P", "SNP"))
+
+cat("Raw SNPs:", nrow(adhd_plot), "\n")
+
+# Temizlik
+adhd_plot <- adhd_plot[!is.na(P) & P > 0 & P <= 1]
+adhd_plot$CHR <- as.integer(adhd_plot$CHR)
+adhd_plot$BP  <- as.integer(adhd_plot$BP)
+
+# Otozomal
+adhd_plot <- adhd_plot[CHR %in% 1:22]
+
+# p < 0.01 filtresi
+adhd_plot <- adhd_plot[P < 0.01]
+cat("After p<0.01 filter:", nrow(adhd_plot), "\n")
+
+# Manhattan plot
+png("figures/ADHD_manhattan.png", width = 1400, height = 600, res = 120)
+manhattan(adhd_plot,
+          chr    = "CHR",
+          bp     = "BP",
+          p      = "P",
+          snp    = "SNP",
+          main   = "ADHD GWAS - Manhattan Plot",
+          col    = c("darkorange3", "orange"),
+          suggestiveline    = -log10(1e-5),
+          genomewideline    = -log10(5e-8),
+          chrlabs           = c(1:22),
+          ylab   = expression(-log[10](italic(p))),
+          xlab   = "Chromosome")
+dev.off()
+
+cat("Saved: figures/ADHD_manhattan.png\n")
+```
+
+
+```{r}
+# ============================================================
+# ADHD QQ Plot
+# ============================================================
+cat("Generating ADHD QQ plot...\n")
+
+qq_data_adhd <- fread("data/adhd_gwas.meta",
+                      select = c("P"))
+qq_data_adhd <- qq_data_adhd[!is.na(P) & P > 0 & P <= 1]
+
+cat("QQ plot SNPs:", nrow(qq_data_adhd), "\n")
+
+png("figures/ADHD_qq.png", width = 800, height = 800, res = 120)
+qq(qq_data_adhd$P,
+   main = "ADHD GWAS - Q-Q Plot",
+   xlab = expression(Expected~-log[10](italic(p))),
+   ylab = expression(Observed~-log[10](italic(p))),
+   pch  = 20,
+   cex  = 0.3,
+   col  = "darkorange3")
+dev.off()
+
+cat("Saved: figures/ADHD_qq.png\n")
+
+rm(qq_data_adhd, adhd_plot); gc()
+```
+
+
+# AD Heritability (h^2)
+Terminal
+- bash -
+conda activate ldsc39
+cd ~/Desktop
+
+python3 ldsc/ldsc.py \
+  --h2 mr_project/ldsc/alz_ldsc_rs.txt \
+  --ref-ld-chr eur_w_ld_chr/ \
+  --w-ld-chr eur_w_ld_chr/ \
+  --out mr_project/results/alz_h2
+  
+grep -E "Total Observed|Lambda|Mean Chi|Intercept|Ratio" mr_project/results/alz_h2.log
+
+-- result
+Total Observed scale h2: 0.0672 (0.0149)
+Lambda GC: 1.0981
+Mean Chi^2: 1.1679
+Intercept: 1.0241 (0.0111)
+Ratio: 0.1435 (0.0659)
+--
+
+# ADHD Heritaility (h^2)
+
+- bash - 
+python3 ldsc/ldsc.py \
+  --h2 mr_project/ldsc/adhd_ldsc_rs.txt \
+  --ref-ld-chr eur_w_ld_chr/ \
+  --w-ld-chr eur_w_ld_chr/ \
+  --out mr_project/results/adhd_h2
+  
+  grep -E "Total Observed|Lambda|Mean Chi|Intercept|Ratio" mr_project/results/adhd_h2.log
+  
+-- result
+Total Observed scale h2: 0.0926 (0.0042)
+Lambda GC: 1.3563
+Mean Chi^2: 1.4488
+Intercept: 1.038 (0.0088)
+Ratio: 0.0846 (0.0196)
+--
+
+# AD-ADHD Genetic Correlation (rg)
+- bash -
+python3 ldsc/ldsc.py \
+  --rg mr_project/ldsc/alz_ldsc_rs.txt,mr_project/ldsc/adhd_ldsc_rs.txt \
+  --ref-ld-chr eur_w_ld_chr/ \
+  --w-ld-chr eur_w_ld_chr/ \
+  --out mr_project/results/alz_adhd_rg
+  
+  ERROR: Multi allelic data in ADHD
+  
+# ADHD control
+cd ~/Desktop/mr_project
+
+LC_ALL=C awk 'NR>1 && ($2 !~ /^[ACGT]$/ || $3 !~ /^[ACGT]$/) {print NR": "$0}' ldsc/adhd_ldsc_rs.txt | head -5
+
+```{r}
+h2_data <- data.frame(
+  Trait = factor(c("AD","ADHD"), levels=c("AD","ADHD")),
+  h2    = c(0.0672, 0.0926),
+  se    = c(0.0149, 0.0042)
+)
+
+p2 <- ggplot(h2_data, aes(x=Trait, y=h2)) +
+  geom_bar(stat="identity", fill="pink2", width=0.5) +
+  geom_errorbar(aes(ymin=h2-se, ymax=h2+se), width=0.15) +
+  labs(title="SNP-heritability", y=expression(h^2~"(observed scale)")) +
+  theme_minimal(base_size=14)
+print(p2)
+```
+
+
+```{r}
+# Uyumsuz rsID'leri Bul
+library(data.table)
+setwd("~/Desktop/mr_project")
+
+alz  <- fread("ldsc/alz_ldsc_rs.txt")
+adhd <- fread("ldsc/adhd_ldsc_rs.txt")
+
+cat("AD SNPs:",  nrow(alz),  "\n")
+cat("ADHD SNPs:", nrow(adhd), "\n")
+
+# Ortak SNP'ler
+merged <- merge(
+  alz[, .(SNP, A1_alz=A1, A2_alz=A2)],
+  adhd[, .(SNP, A1_adhd=A1, A2_adhd=A2)],
+  by = "SNP"
+)
+cat("Ortak SNP:", nrow(merged), "\n\n")
+
+# Aynı alel çifti mi?
+merged[, same_pair := 
+  (A1_alz == A1_adhd & A2_alz == A2_adhd) |
+  (A1_alz == A2_adhd & A2_alz == A1_adhd)]
+
+# Uyumsuzlar
+bad <- merged[same_pair == FALSE]
+cat("Uyumsuz SNP sayısı:", nrow(bad), "\n\n")
+
+# İlk 10 uyumsuz
+print(head(bad[, .(SNP, A1_alz, A2_alz, A1_adhd, A2_adhd)], 10))
+```
+# Aynı rsID farklı alel çftlerini temsil ettiğinden dolayı uyumsuzluk oluyor (1,662 uyumsuz SNP). 
+
+```{r}
+# Uyumsuz SNP leri çıkart
+library(data.table)
+setwd("~/Desktop/mr_project")
+
+alz  <- fread("ldsc/alz_ldsc_rs.txt")
+adhd <- fread("ldsc/adhd_ldsc_rs.txt")
+
+merged <- merge(
+  alz[, .(SNP, A1_alz=A1, A2_alz=A2)],
+  adhd[, .(SNP, A1_adhd=A1, A2_adhd=A2)],
+  by = "SNP"
+)
+
+merged[, same_pair := 
+  (A1_alz == A1_adhd & A2_alz == A2_adhd) |
+  (A1_alz == A2_adhd & A2_alz == A1_adhd)]
+
+bad_snps <- merged[same_pair == FALSE, SNP]
+cat("Removing SNPs:", length(bad_snps), "\n")
+
+alz_clean  <- alz[!SNP %in% bad_snps]
+adhd_clean <- adhd[!SNP %in% bad_snps]
+
+cat("AD before/after:  ", nrow(alz),  "->", nrow(alz_clean),  "\n")
+cat("ADHD before/after:", nrow(adhd), "->", nrow(adhd_clean), "\n")
+
+fwrite(alz_clean,  "ldsc/alz_ldsc_rs.txt",
+       sep = " ", quote = FALSE, na = "NA")
+fwrite(adhd_clean, "ldsc/adhd_ldsc_rs.txt",
+       sep = " ", quote = FALSE, na = "NA")
+
+cat("Saved.\n")
+```
+
+
+- bash -
+cd ~/Desktop
+
+python3 ldsc/ldsc.py \
+  --rg mr_project/ldsc/alz_ldsc_rs.txt,mr_project/ldsc/adhd_ldsc_rs.txt \
+  --ref-ld-chr eur_w_ld_chr/ \
+  --w-ld-chr eur_w_ld_chr/ \
+  --out mr_project/results/alz_adhd_rg
+
+grep -A2 "Summary of Genetic Correlation" mr_project/results/alz_adhd_rg.log
+  
+-- result
+  Heritability of phenotype 1
+---------------------------
+Total Observed scale h2: 0.0072 (0.05)
+Lambda GC: 1.0998
+Mean Chi^2: 1.1723
+Intercept: 1.1525 (0.1426)
+Ratio: 0.8851 (0.8274)
+
+Heritability of phenotype 2/2
+-----------------------------
+Total Observed scale h2: 0.094 (0.0045)
+Lambda GC: 1.3563
+Mean Chi^2: 1.4488
+Intercept: 1.0331 (0.0092)
+Ratio: 0.0737 (0.0206)
+
+Genetic Covariance
+------------------
+Total Observed scale gencov: 0.003 (0.0033)
+Mean z1*z2: 0.007
+Intercept: -0.0003 (0.0068)
+
+Genetic Correlation
+-------------------
+Genetic Correlation: 0.1147 (0.2376)
+Z-score: 0.4829
+P: 0.6292
+
+
+Summary of Genetic Correlation Results
+                             p1                               p2     rg     se      z      p  h2_obs  h2_obs_se  h2_int  h2_int_se  gcov_int  gcov_int_se
+mr_project/ldsc/alz_ldsc_rs.txt mr_project/ldsc/adhd_ldsc_rs.txt 0.1147 0.2376 0.4829 0.6292  0.0940     0.0045  1.0331     0.0092   -0.0003       0.0068
+--
+
+```{r}
+# Forest Plot (rg)
+library(ggplot2)
+
+rg_data <- data.frame(
+  comparison = "AD ↔ ADHD",
+  rg    = 0.1147,
+  lower = 0.1147 - 1.96*0.2376,
+  upper = 0.1147 + 1.96*0.2376
+)
+
+p1 <- ggplot(rg_data, aes(x=rg, y=comparison)) +
+  geom_vline(xintercept=0, linetype="dashed", color="gray40") +
+  geom_errorbarh(aes(xmin=lower, xmax=upper), height=0.15, 
+                 color="steelblue", linewidth=1) +
+  geom_point(size=4, color="steelblue") +
+  labs(title="Genetic correlation: AD vs ADHD",
+       x=expression(r[g]~"(95% CI)"), y=NULL) +
+  theme_minimal(base_size=14) +
+  xlim(-0.5, 0.8)
+print(p1)
+```
+
+```{r}
+# LDSC Intercept QC
+qc_data <- data.frame(
+  Analysis = factor(c("AD h²","ADHD h²","AD (in rg)","ADHD (in rg)"),
+                    levels=c("AD h²","ADHD h²","AD (in rg)","ADHD (in rg)")),
+  Intercept = c(1.024, 1.038, 1.153, 1.033),
+  Ratio     = c(0.14, 0.08, 0.89, 0.07)
+)
+
+p3 <- ggplot(qc_data, aes(x=Analysis, y=Intercept)) +
+  geom_hline(yintercept=1, linetype="dashed") +
+  geom_point(size=4, color="red4") +
+  geom_text(aes(label=round(Intercept,3)), vjust=-1) +
+  labs(title="LDSC Intercept QC",
+       y="Intercept (SE)") +
+  ylim(0.9, 1.2) +
+  theme_minimal(base_size=12) +
+  theme(axis.text.x=element_text(angle=30, hjust=1))
+print(p3)
+```
+
+```{r}
+# AD N distribution
+summary(ldsc_alz$N)
+hist(ldsc_alz$N, breaks=50, 
+     main="AD Sample Size Distribution",
+     xlab="N", col="green4")
+```
+
+
+
