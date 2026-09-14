@@ -31,3 +31,5 @@ Thumbs.db
 *.tmp
 *~
 **/.DS_Store
+# FUSION intermediate outputs
+02_twas/expression/results/*_twas_chr*.dat
