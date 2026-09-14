@@ -1872,22 +1872,105 @@ print(adhd_twas[order(TWAS.P)][1:5, .(ID, CHR, TWAS.Z, TWAS.P, FDR)])
 ```
 
 
+
 # 03 — TWAS Splicing
 
 ## Pipeline Özeti
 
-Alternatif splicing TWAS analizi FUSION ile yapılmıştır.
+Alternatif splicing TWAS analizi FUSION (Gusev et al. 2016) ile yapılmıştır.
 
 **Veri kaynakları:**
 - FUSION yazılımı: `~/Desktop/TWAS_ONLY/fusion_twas/`
-- Splicing weights: `~/Desktop/TWAS_ONLY/CMC.BRAIN.RNASEQ_SPLICING/`
+- Splicing weights: `~/Desktop/TWAS_ONLY/CMC.BRAIN.RNASEQ_SPLICING/` (7,782 cluster)
 - LDREF: `~/Desktop/TWAS_ONLY/LDREF/`
 - HapMap3 SNP listesi: `~/Desktop/TWAS_ONLY/w_hm3.snplist`
 
-**Durum:** 🚀 FUSION çalışıyor
+**Durum:** ✅ Tamamlandı
 
-**Detaylı analiz:** [`02_twas/splicing/analysis_splicing.Rmd`](02_twas/splicing/scripts/)
+## 5.1 AD Splicing Results
 
+FUSION ile **7,685 splice varyantı** test edildi (22 kromozom, MHC hariç).
 
+| Kriter | Sayı |
+|---|---|
+| **FDR < 0.05** | **32** |
+| **Bonferroni < 0.05** | **15** |
 
+**Top 10 AD splice varyantları:**
 
+| Gen | CHR | TWAS.Z | TWAS.P | FDR |
+|---|---|---|---|---|
+| CLU | 8 | -9.19 | 3.8×10⁻²⁰ | 3.0×10⁻¹⁶ |
+| CLU | 8 | 8.89 | 6.1×10⁻¹⁹ | 2.3×10⁻¹⁵ |
+| MTCH2 | 11 | -6.56 | 5.3×10⁻¹¹ | 1.3×10⁻⁷ |
+| MTCH2 | 11 | -6.35 | 2.2×10⁻¹⁰ | 4.1×10⁻⁷ |
+| MTCH2 | 11 | 5.14 | 2.8×10⁻⁷ | 4.3×10⁻⁴ |
+| MAPT | 17 | -4.98 | 6.2×10⁻⁷ | 6.4×10⁻⁴ |
+| MAPT | 17 | 4.98 | 6.2×10⁻⁷ | 6.4×10⁻⁴ |
+| MADD | 11 | -4.97 | 6.7×10⁻⁷ | 6.4×10⁻⁴ |
+| TREM2 | 6 | 4.91 | 9.2×10⁻⁷ | 7.9×10⁻⁴ |
+| SLC39A13 | 11 | -4.80 | 1.6×10⁻⁶ | 1.1×10⁻³ |
+
+**Doğrulama:** Bulunan genler bilinen AD risk lokusları ile uyumlu (CLU, MAPT, TREM2, MTCH2).
+
+![AD Volcano Splicing](02_twas/splicing/figures/main/volcano_AD_splicing.png)
+
+![AD Manhattan Splicing](02_twas/splicing/figures/main/manhattan_AD_splicing.png)
+
+## 5.2 ADHD Splicing Results
+
+FUSION ile **7,549 splice varyantı** test edildi.
+
+| Kriter | Sayı |
+|---|---|
+| **FDR < 0.05** | **121** |
+| **Bonferroni < 0.05** | **12** |
+
+**Top 10 ADHD splice varyantları:**
+
+| Gen | CHR | TWAS.Z | TWAS.P | FDR |
+|---|---|---|---|---|
+| CYHR1 | 8 | -5.90 | 3.7×10⁻⁹ | 2.8×10⁻⁵ |
+| LSM6 | 4 | 5.62 | 1.9×10⁻⁸ | 5.4×10⁻⁵ |
+| LSM6 | 4 | -5.60 | 2.1×10⁻⁸ | 5.4×10⁻⁵ |
+| LSM6 | 4 | 5.49 | 4.0×10⁻⁸ | 7.5×10⁻⁵ |
+| RPLP2 | 11 | 5.24 | 1.6×10⁻⁷ | 2.5×10⁻⁴ |
+| XRN2 | 20 | -5.20 | 2.0×10⁻⁷ | 2.5×10⁻⁴ |
+| ICA1L | 2 | -4.63 | 3.6×10⁻⁶ | 2.9×10⁻³ |
+| ICA1L | 2 | 4.63 | 3.6×10⁻⁶ | 2.9×10⁻³ |
+| ICA1L | 2 | 4.63 | 3.6×10⁻⁶ | 2.9×10⁻³ |
+| GIGYF2 | 2 | 4.60 | 4.3×10⁻⁶ | 2.9×10⁻³ |
+
+**Not:** **LSM6** ve **RPLP2** hem expression hem splicing'de anlamlı — tutarlılık gösterir.
+
+![ADHD Volcano Splicing](02_twas/splicing/figures/main/volcano_ADHD_splicing.png)
+
+![ADHD Manhattan Splicing](02_twas/splicing/figures/main/manhattan_ADHD_splicing.png)
+
+## 5.3 AD vs ADHD Splicing Comparison
+
+| Karşılaştırma | Sonuç |
+|---|---|
+| AD significant genes | 18 (unique) |
+| ADHD significant genes | 73 (unique) |
+| **Ortak gen** | **1 (ARL6IP4)** |
+| AD only | 17 |
+| ADHD only | 72 |
+| **Pearson r (Z-scores)** | **0.00** (p = 0.97) |
+
+**Ortak gen:** ARL6IP4
+
+**Yorum:** Splicing düzeyinde de anlamlı genetik paylaşım bulunamadı. LDSC (rg = 0.11, p = 0.63) ve expression TWAS (r = -0.005, p = 0.71) ile tamamen tutarlı.
+
+![Venn Splicing](02_twas/splicing/figures/main/venn_AD_ADHD_splicing.png)
+
+![Scatter Splicing](02_twas/splicing/figures/main/scatter_Z_AD_vs_ADHD_splicing.png)
+
+## 5.4 Sensitivity Analysis — MHC Region
+
+| Fenotip | MHC Cluster Sayısı | MHC FDR<0.05 |
+|---|---|---|
+| AD | 37 | 0 |
+| ADHD | 37 | 0 |
+
+**Sonuç:** MHC bölgesinde anlamlı cluster yok, ana sonuçları etkilemiyor.
