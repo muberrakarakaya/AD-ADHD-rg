@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite:"
+type: software
+authors:
+  - family-names: Karakaya
+    given-names: Müberra
+  - family-names: Kocaman
+    given-names: Ebrar
+  - family-names: Dinç
+    given-names: Yaren Berin
+title: "Alzheimer's Disease and ADHD: Multi-Omics Genetic Analysis"
+version: 1.0.0
+date-released: 2026-09-14
+license: MIT
+repository-code: "https://github.com/Mukastas/AD-ADHD-rg"
+keywords:
+  - Alzheimer's disease
+  - ADHD
+  - LDSC
+  - TWAS
+  - FUSION
+  - genetic correlation

@@ -1,0 +1,24 @@
+name: alz-adhd-rg
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  # Python (LDSC için)
+  - python=3.9
+  - numpy
+  - scipy
+  - pandas
+  - bitarray
+  - pip
+  # R
+  - r-base=4.3
+  - r-data.table
+  - r-ggplot2
+  - r-dplyr
+  - r-qqman
+  - r-ggrepel
+  # Tools
+  - plink=1.90b6.21
+  - pip:
+    - ldsc
