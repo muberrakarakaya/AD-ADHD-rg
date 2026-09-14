@@ -95,8 +95,8 @@ make_manhattan <- function(twas, title, col_odd, col_even) {
 ad_twas   <- fread(file.path(TWAS_DIR, "results/ad_splicing_all_combined.txt"))
 adhd_twas <- fread(file.path(TWAS_DIR, "results/adhd_splicing_all_combined.txt"))
 
-p_vol_ad   <- make_volcano(ad_twas,   "TWAS Splicing Volcano — Alzheimer's Disease", "#C7524B")
-p_vol_adhd <- make_volcano(adhd_twas, "TWAS Splicing Volcano — ADHD", "#4A7C9E")
+p_vol_ad   <- make_volcano(ad_twas,   "TWAS Splicing Volcano - Alzheimer's Disease", "#C7524B")
+p_vol_adhd <- make_volcano(adhd_twas, "TWAS Splicing Volcano - ADHD", "#4A7C9E")
 
 ggsave(file.path(fig_dir, "volcano_AD_splicing.png"),   p_vol_ad,   width = 11, height = 8, dpi = 300)
 ggsave(file.path(fig_dir, "volcano_AD_splicing.pdf"),   p_vol_ad,   width = 11, height = 8)
@@ -104,8 +104,8 @@ ggsave(file.path(fig_dir, "volcano_ADHD_splicing.png"), p_vol_adhd, width = 11, 
 ggsave(file.path(fig_dir, "volcano_ADHD_splicing.pdf"), p_vol_adhd, width = 11, height = 8)
 cat("✓ Volcano plots saved\n")
 
-p_man_ad   <- make_manhattan(ad_twas,   "TWAS Splicing Manhattan — Alzheimer's Disease", "#2E5A88", "#7BA7D9")
-p_man_adhd <- make_manhattan(adhd_twas, "TWAS Splicing Manhattan — ADHD", "#B85C38", "#E0A87A")
+p_man_ad   <- make_manhattan(ad_twas,   "TWAS Splicing Manhattan - Alzheimer's Disease", "#2E5A88", "#7BA7D9")
+p_man_adhd <- make_manhattan(adhd_twas, "TWAS Splicing Manhattan - ADHD", "#B85C38", "#E0A87A")
 
 ggsave(file.path(fig_dir, "manhattan_AD_splicing.png"),   p_man_ad,   width = 16, height = 7, dpi = 300)
 ggsave(file.path(fig_dir, "manhattan_AD_splicing.pdf"),   p_man_ad,   width = 16, height = 7)

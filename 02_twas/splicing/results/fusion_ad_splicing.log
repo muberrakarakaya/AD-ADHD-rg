@@ -1,0 +1,77 @@
+=== Chr 1 ===
+Analysis completed.
+NOTE: 0 / 743 genes were skipped
+=== Chr 2 ===
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr2:242257014:242263631:clu_38896.wgt.RDat SEPT2 2 242254722 242293441 had mean GWAS Z-score imputation r2 of 0.6443323 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr2:242344256:242344671:clu_38899.wgt.RDat FARP2 2 242295663 242434256 had 170 / 336 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr2:242344256:242346952:clu_38899.wgt.RDat FARP2 2 242295663 242434256 had 170 / 336 non-overlapping GWAS Z-scores, skipping this gene.
+Analysis completed.
+NOTE: 3 / 649 genes were skipped
+=== Chr 3 ===
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr3:9962286:9962609:clu_32478.wgt.RDat IL17RC 3 9958757 9975314 had 479 overlapping SNPs, but none with non-zero expression weights, try more SNPS or a different model
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr3:58318817:58351601:clu_33599.wgt.RDat PXK 3 58318616 58410878 had 464 overlapping SNPs, but none with non-zero expression weights, try more SNPS or a different model
+Analysis completed.
+NOTE: 2 / 581 genes were skipped
+=== Chr 4 ===
+Analysis completed.
+NOTE: 0 / 400 genes were skipped
+=== Chr 5 ===
+Analysis completed.
+NOTE: 0 / 416 genes were skipped
+=== Chr 6 ===
+Analysis completed.
+NOTE: 0 / 499 genes were skipped
+Results in the MHC are written to /Users/zehrakarakaya/Desktop/alz-adhd-rg/02_twas/splicing/results/ad_splicing_chr6.dat.MHC , evaluate with caution due to complex LD structure
+=== Chr 7 ===
+Analysis completed.
+NOTE: 0 / 451 genes were skipped
+=== Chr 8 ===
+Analysis completed.
+NOTE: 0 / 386 genes were skipped
+=== Chr 9 ===
+Analysis completed.
+NOTE: 0 / 236 genes were skipped
+=== Chr 10 ===
+Analysis completed.
+NOTE: 0 / 387 genes were skipped
+=== Chr 11 ===
+Analysis completed.
+NOTE: 0 / 415 genes were skipped
+=== Chr 12 ===
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr12:427627:431583:clu_2508.wgt.RDat KDM5A 12 389222 498620 had 355 overlapping SNPs, but none with non-zero expression weights, try more SNPS or a different model
+Analysis completed.
+NOTE: 1 / 458 genes were skipped
+=== Chr 13 ===
+Analysis completed.
+NOTE: 0 / 188 genes were skipped
+=== Chr 14 ===
+Analysis completed.
+NOTE: 0 / 303 genes were skipped
+=== Chr 15 ===
+Analysis completed.
+NOTE: 0 / 356 genes were skipped
+=== Chr 16 ===
+Analysis completed.
+NOTE: 0 / 250 genes were skipped
+=== Chr 17 ===
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr17:80890611:80895147:clu_12270.wgt.RDat TBCD 17 80709939 80901062 had 303 overlapping SNPs, but none with non-zero expression weights, try more SNPS or a different model
+Analysis completed.
+NOTE: 1 / 367 genes were skipped
+=== Chr 18 ===
+Analysis completed.
+NOTE: 0 / 132 genes were skipped
+=== Chr 19 ===
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr19:2097494:2098286:clu_17712.wgt.RDat IZUMO4 19 2096867 2099583 had 409 overlapping SNPs, but none with non-zero expression weights, try more SNPS or a different model
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr19:16847561:16855232:clu_18415.wgt.RDat NWD1 19 16830786 16928774 had 380 overlapping SNPs, but none with non-zero expression weights, try more SNPS or a different model
+Analysis completed.
+NOTE: 2 / 289 genes were skipped
+=== Chr 20 ===
+Analysis completed.
+NOTE: 0 / 98 genes were skipped
+=== Chr 21 ===
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr21:30444309:30445852:clu_23071.wgt.RDat CCT8 21 30428647 30446010 had 429 overlapping SNPs, but none with non-zero expression weights, try more SNPS or a different model
+Analysis completed.
+NOTE: 1 / 65 genes were skipped
+=== Chr 22 ===
+Analysis completed.
+NOTE: 0 / 102 genes were skipped

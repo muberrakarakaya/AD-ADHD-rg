@@ -1,0 +1,215 @@
+=== Chr 1 ===
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr1:934993:935072:clu_38965.wgt.RDat HES4 1 934341 935552 had 165 / 182 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr1:935167:935246:clu_38965.wgt.RDat HES4 1 934341 935552 had 165 / 182 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr1:1164326:1167272:clu_38987.wgt.RDat SDF4 1 1152287 1167447 had 195 / 229 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr1:1255304:1255836:clu_39013.wgt.RDat CPSF3L 1 1246964 1260067 had 197 / 250 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr1:1256473:1257288:clu_39012.wgt.RDat CPSF3L 1 1246964 1260067 had 197 / 250 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr1:1635063:1635263:clu_39057.wgt.RDat CDK11A 1 1634169 1655791 had mean GWAS Z-score imputation r2 of 0.6816248 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr1:2323397:2327223:clu_39099.wgt.RDat RER1 1 2323213 2336885 had mean GWAS Z-score imputation r2 of 0.322461 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr1:2323565:2327223:clu_39099.wgt.RDat RER1 1 2323213 2336885 had mean GWAS Z-score imputation r2 of 0.4036959 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr1:2326167:2327223:clu_39099.wgt.RDat RER1 1 2323213 2336885 had mean GWAS Z-score imputation r2 of 0.5771239 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr1:16817278:16825698:clu_39437.wgt.RDat CROCCP3 1 16793930 16819196 had mean GWAS Z-score imputation r2 of 0.6679311 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr1:27660772:27661870:clu_39726.wgt.RDat TMEM222 1 27648635 27662891 had mean GWAS Z-score imputation r2 of 0.6891025 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr1:145209436:145248813:clu_41477.wgt.RDat NOTCH2NL 1 145209110 145295525 had 65 / 112 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr1:145281704:145281955:clu_41478.wgt.RDat NOTCH2NL 1 145209110 145295525 had 65 / 112 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr1:145290511:145290781:clu_41479.wgt.RDat NOTCH2NL 1 145209110 145295525 had 65 / 112 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr1:145290511:145293371:clu_41479.wgt.RDat NOTCH2NL 1 145209110 145295525 had 65 / 112 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr1:145312729:145313334:clu_41508.wgt.RDat NBPF10 1 145293370 146467744 had 65 / 112 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr1:145323705:145324348:clu_41512.wgt.RDat NBPF10 1 145293370 146467744 had 65 / 112 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr1:145330074:145330683:clu_41512.wgt.RDat NBPF10 1 145293370 146467744 had 65 / 112 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr1:145359187:145359907:clu_41514.wgt.RDat NBPF10 1 145293370 146467744 had 65 / 112 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr1:145682094:145684585:clu_41542.wgt.RDat RNF115 1 145611035 145688776 had 62 / 109 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr1:149885565:149889291:clu_41624.wgt.RDat SV2A 1 149874871 149889434 had mean GWAS Z-score imputation r2 of 0.3633932 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr1:149885739:149889291:clu_41624.wgt.RDat SV2A 1 149874871 149889434 had mean GWAS Z-score imputation r2 of 0.3633932 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr1:233086490:233091303:clu_43184.wgt.RDat NTPCR 1 233086369 233114219 had mean GWAS Z-score imputation r2 of 0.697047 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr1:233086490:233092093:clu_43184.wgt.RDat NTPCR 1 233086369 233114219 had mean GWAS Z-score imputation r2 of 0.6975168 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr1:233091465:233092093:clu_43184.wgt.RDat NTPCR 1 233086369 233114219 had mean GWAS Z-score imputation r2 of 0.6974705 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr1:243449699:243456393:clu_43351.wgt.RDat SDCCAG8 1 243419306 243663393 had mean GWAS Z-score imputation r2 of 0.441901 at expression weight SNPs, skipping this gene.
+Analysis completed.
+NOTE: 26 / 743 genes were skipped
+=== Chr 2 ===
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr2:132241791:132243518:clu_37325.wgt.RDat MZT2A 2 132241532 132250064 had mean GWAS Z-score imputation r2 of 0.4896705 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr2:191077801:191085017:clu_38009.wgt.RDat HIBCH 2 191069359 191184771 had mean GWAS Z-score imputation r2 of 0.4426725 at expression weight SNPs, skipping this gene.
+Analysis completed.
+NOTE: 2 / 649 genes were skipped
+=== Chr 3 ===
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr3:9962286:9962609:clu_32478.wgt.RDat IL17RC 3 9958757 9975314 had 479 overlapping SNPs, but none with non-zero expression weights, try more SNPS or a different model
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr3:58318817:58351601:clu_33599.wgt.RDat PXK 3 58318616 58410878 had 464 overlapping SNPs, but none with non-zero expression weights, try more SNPS or a different model
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr3:75765692:75781211:clu_33767.wgt.RDat ZNF717 3 75758793 75834670 had mean GWAS Z-score imputation r2 of 0.1665885 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr3:193159377:193160182:clu_35215.wgt.RDat ATP13A4 3 193119865 193272696 had mean GWAS Z-score imputation r2 of 0.4428739 at expression weight SNPs, skipping this gene.
+Analysis completed.
+NOTE: 4 / 581 genes were skipped
+=== Chr 4 ===
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr4:89319361:89326706:clu_31401.wgt.RDat HERC6 4 89299890 89364249 had mean GWAS Z-score imputation r2 of 0.5562575 at expression weight SNPs, skipping this gene.
+Analysis completed.
+NOTE: 1 / 400 genes were skipped
+=== Chr 5 ===
+Analysis completed.
+NOTE: 0 / 416 genes were skipped
+=== Chr 6 ===
+Analysis completed.
+NOTE: 0 / 499 genes were skipped
+Results in the MHC are written to /Users/zehrakarakaya/Desktop/alz-adhd-rg/02_twas/splicing/results/adhd_splicing_chr6.dat.MHC , evaluate with caution due to complex LD structure
+=== Chr 7 ===
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr7:74312349:74312516:clu_24410.wgt.RDat PMS2P5 7 74306893 74336166 had mean GWAS Z-score imputation r2 of 0.689366 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr7:144320354:144343179:clu_25490.wgt.RDat TPK1 7 144149033 144533146 had mean GWAS Z-score imputation r2 of 0.5180088 at expression weight SNPs, skipping this gene.
+Analysis completed.
+NOTE: 2 / 451 genes were skipped
+=== Chr 8 ===
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr8:33311028:33319006:clu_46015.wgt.RDat FUT10 8 33228343 33330664 had mean GWAS Z-score imputation r2 of 0.6803226 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr8:145695030:145696091:clu_47309.wgt.RDat KIFC2 8 145691737 145699499 had mean GWAS Z-score imputation r2 of 0.695086 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr8:146017525:146017630:clu_47346.wgt.RDat RPL8 8 146015153 146017805 had mean GWAS Z-score imputation r2 of 0.6665924 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr8:146017525:146017751:clu_47346.wgt.RDat RPL8 8 146015153 146017805 had mean GWAS Z-score imputation r2 of 0.6665924 at expression weight SNPs, skipping this gene.
+Analysis completed.
+NOTE: 4 / 386 genes were skipped
+=== Chr 9 ===
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr9:39100147:39103741:clu_43975.wgt.RDat CNTNAP3 9 39072763 39288300 had mean GWAS Z-score imputation r2 of 0.48633 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr9:126777804:126783378:clu_44875.wgt.RDat LHX2 9 126773888 126795442 had mean GWAS Z-score imputation r2 of 0.6815947 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr9:139685876:139686163:clu_45359.wgt.RDat TMEM141 9 139685776 139687769 had 242 / 393 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr9:139685876:139686230:clu_45359.wgt.RDat TMEM141 9 139685776 139687769 had 242 / 393 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr9:139685876:139686399:clu_45359.wgt.RDat TMEM141 9 139685776 139687769 had 242 / 393 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr9:139686229:139686399:clu_45359.wgt.RDat TMEM141 9 139685776 139687769 had 242 / 393 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr9:139686229:139686703:clu_45359.wgt.RDat TMEM141 9 139685776 139687769 had 242 / 393 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr9:139887014:139887092:clu_45391.wgt.RDat C9orf142 9 139886869 139888428 had 237 / 370 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr9:139887426:139887505:clu_45391.wgt.RDat C9orf142 9 139886869 139888428 had 237 / 370 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr9:140006206:140006393:clu_45423.wgt.RDat DPP7 9 140004991 140009195 had 208 / 364 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr9:140006206:140006564:clu_45423.wgt.RDat DPP7 9 140004991 140009195 had 208 / 364 non-overlapping GWAS Z-scores, skipping this gene.
+Analysis completed.
+NOTE: 11 / 236 genes were skipped
+=== Chr 10 ===
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr10:51885939:51886920:clu_8338.wgt.RDat FAM21A 10 51827683 51893269 had mean GWAS Z-score imputation r2 of 0.2702983 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr10:114293309:114298005:clu_9313.wgt.RDat VTI1A 10 114206755 114578504 had mean GWAS Z-score imputation r2 of 0.5191049 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr10:135114051:135116296:clu_9647.wgt.RDat TUBGCP2 10 135092133 135125841 had mean GWAS Z-score imputation r2 of 0.6248429 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr10:135139624:135140382:clu_9650.wgt.RDat CALY 10 135138927 135150475 had mean GWAS Z-score imputation r2 of 0.4034624 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr10:135139784:135140382:clu_9650.wgt.RDat CALY 10 135138927 135150475 had mean GWAS Z-score imputation r2 of 0.4034624 at expression weight SNPs, skipping this gene.
+Analysis completed.
+NOTE: 5 / 387 genes were skipped
+=== Chr 11 ===
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr11:767373:771333:clu_5227.wgt.RDat PDDC1 11 767222 777487 had 217 / 433 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr11:774113:777399:clu_5230.wgt.RDat PDDC1 11 767222 777487 had 215 / 426 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr11:775142:777399:clu_5230.wgt.RDat PDDC1 11 767222 777487 had 215 / 425 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr11:810039:810234:clu_5241.wgt.RDat RPLP2 11 809935 812876 had mean GWAS Z-score imputation r2 of 0.6200058 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr11:810357:811597:clu_5241.wgt.RDat RPLP2 11 809935 812876 had mean GWAS Z-score imputation r2 of 0.5942738 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr11:834591:836063:clu_5244.wgt.RDat CD151 11 832951 838835 had mean GWAS Z-score imputation r2 of 0.5457176 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr11:73760587:73768451:clu_6716.wgt.RDat C2CD3 11 73745479 73882064 had mean GWAS Z-score imputation r2 of 0.5979251 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr11:111958697:111965529:clu_7232.wgt.RDat SDHD 11 111957547 111966525 had mean GWAS Z-score imputation r2 of 0.6542633 at expression weight SNPs, skipping this gene.
+Analysis completed.
+NOTE: 8 / 415 genes were skipped
+=== Chr 12 ===
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr12:427627:431583:clu_2508.wgt.RDat KDM5A 12 389222 498620 had 355 overlapping SNPs, but none with non-zero expression weights, try more SNPS or a different model
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr12:133768589:133778730:clu_5164.wgt.RDat ZNF268 12 133707212 133780885 had mean GWAS Z-score imputation r2 of 0.6815031 at expression weight SNPs, skipping this gene.
+Analysis completed.
+NOTE: 2 / 458 genes were skipped
+=== Chr 13 ===
+Analysis completed.
+NOTE: 0 / 188 genes were skipped
+=== Chr 14 ===
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr14:105639598:105642871:clu_17538.wgt.RDat NUDT14 14 105639273 105647660 had mean GWAS Z-score imputation r2 of 0.4578354 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr14:105642324:105642871:clu_17538.wgt.RDat NUDT14 14 105639273 105647660 had mean GWAS Z-score imputation r2 of 0.5349328 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr14:105707751:105713625:clu_17543.wgt.RDat BRF1 14 105675622 105781914 had mean GWAS Z-score imputation r2 of 0.6064025 at expression weight SNPs, skipping this gene.
+Analysis completed.
+NOTE: 3 / 303 genes were skipped
+=== Chr 15 ===
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr15:28234812:28259922:clu_14409.wgt.RDat OCA2 15 28000022 28344458 had mean GWAS Z-score imputation r2 of 0.6850926 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr15:28235793:28259922:clu_14409.wgt.RDat OCA2 15 28000022 28344458 had mean GWAS Z-score imputation r2 of 0.692186 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr15:71187008:71188188:clu_15362.wgt.RDat LRRC49 15 71145617 71342436 had mean GWAS Z-score imputation r2 of 0.5080567 at expression weight SNPs, skipping this gene.
+Analysis completed.
+NOTE: 3 / 356 genes were skipped
+=== Chr 16 ===
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr16:630972:632883:clu_12345.wgt.RDat PIGQ 16 617031 634136 had 310 / 468 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr16:632309:632883:clu_12345.wgt.RDat PIGQ 16 617031 634136 had 309 / 467 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr16:640433:646317:clu_12347.wgt.RDat RAB40C 16 639356 679273 had 312 / 470 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr16:646448:667208:clu_12347.wgt.RDat RAB40C 16 639356 679273 had 314 / 472 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr16:684797:686094:clu_12349.wgt.RDat C16orf13 16 684428 686347 had 314 / 463 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr16:685340:686094:clu_12349.wgt.RDat C16orf13 16 684428 686347 had 314 / 462 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr16:771941:772084:clu_12378.wgt.RDat FAM173A 16 771141 772590 had 333 / 464 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr16:772083:772309:clu_12378.wgt.RDat FAM173A 16 771141 772590 had 333 / 464 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr16:772134:772309:clu_12378.wgt.RDat FAM173A 16 771141 772590 had 333 / 464 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr16:778604:778797:clu_12384.wgt.RDat HAGHL 16 776957 779715 had 337 / 463 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr16:1004666:1031145:clu_12401.wgt.RDat LMF1 16 903634 1031318 had 365 / 448 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr16:1362559:1364021:clu_12409.wgt.RDat UBE2I 16 1359153 1377019 had 262 / 458 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr16:1362604:1364021:clu_12409.wgt.RDat UBE2I 16 1359153 1377019 had 262 / 458 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr16:1388990:1389114:clu_12411.wgt.RDat BAIAP3 16 1383605 1399442 had 257 / 457 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr16:1388990:1389165:clu_12411.wgt.RDat BAIAP3 16 1383605 1399442 had 257 / 457 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr16:1389245:1389581:clu_12412.wgt.RDat BAIAP3 16 1383605 1399442 had 257 / 457 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr16:1396685:1396848:clu_12415.wgt.RDat BAIAP3 16 1383605 1399442 had 256 / 461 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr16:1396685:1396935:clu_12415.wgt.RDat BAIAP3 16 1383605 1399442 had 256 / 461 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr16:1509188:1510419:clu_12428.wgt.RDat CLCN7 16 1494933 1525085 had 237 / 471 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr16:2087601:2087758:clu_12485.wgt.RDat SLC9A3R2 16 2076868 2089027 had mean GWAS Z-score imputation r2 of 0.174423 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr16:2141855:2142048:clu_12498.wgt.RDat PKD1 16 2138710 2185899 had mean GWAS Z-score imputation r2 of 0.431385 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr16:2141907:2142048:clu_12498.wgt.RDat PKD1 16 2138710 2185899 had mean GWAS Z-score imputation r2 of 0.6209233 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr16:2256410:2256480:clu_12526.wgt.RDat MLST8 16 2255177 2259418 had 183 / 353 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr16:2256410:2256485:clu_12526.wgt.RDat MLST8 16 2255177 2259418 had 183 / 353 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr16:2256410:2256498:clu_12526.wgt.RDat MLST8 16 2255177 2259418 had 183 / 353 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr16:2616454:2621075:clu_12568.wgt.RDat PDPK1 16 2587964 2653191 had mean GWAS Z-score imputation r2 of 0.3962949 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr16:22339908:22343444:clu_13038.wgt.RDat POLR3E 16 22308695 22346424 had mean GWAS Z-score imputation r2 of 0.6818257 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr16:28618398:28631384:clu_13154.wgt.RDat SULT1A1 16 28616907 28634907 had mean GWAS Z-score imputation r2 of 0.3627886 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr16:31885290:31886524:clu_13342.wgt.RDat ZNF267 16 31885078 31928629 had mean GWAS Z-score imputation r2 of 0.5567451 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr16:88722712:88723844:clu_14167.wgt.RDat MVD 16 88718347 88729495 had 288 / 375 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr16:88723655:88723844:clu_14167.wgt.RDat MVD 16 88718347 88729495 had 288 / 375 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr16:88725128:88729120:clu_14168.wgt.RDat MVD 16 88718347 88729495 had 287 / 376 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr16:88773618:88776631:clu_14171.wgt.RDat CTU2 16 88772890 88781786 had 284 / 387 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr16:89291210:89293102:clu_14196.wgt.RDat ZNF778 16 89284110 89295965 had mean GWAS Z-score imputation r2 of 0.2996683 at expression weight SNPs, skipping this gene.
+Analysis completed.
+NOTE: 34 / 250 genes were skipped
+If a large number of genes were skipped, verify that your GWAS Z-scores, expression weights, and LDREF data use the same SNPs (or nearly)
+Or consider pre-imputing your summary statistics to the LDREF markers using summary-imputation software such as [https://github.com/bogdanlab/fizi]
+=== Chr 17 ===
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr17:74090662:74097352:clu_11922.wgt.RDat EXOC7 17 74077085 74099868 had mean GWAS Z-score imputation r2 of 0.6967018 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr17:79781389:79781554:clu_12158.wgt.RDat FAM195B 17 79780292 79791167 had mean GWAS Z-score imputation r2 of 0.2630921 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr17:79993939:79994023:clu_12193.wgt.RDat DCXR 17 79993756 79995573 had mean GWAS Z-score imputation r2 of 0.6755268 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr17:80890611:80895147:clu_12270.wgt.RDat TBCD 17 80709939 80901062 had 303 overlapping SNPs, but none with non-zero expression weights, try more SNPS or a different model
+Analysis completed.
+NOTE: 4 / 367 genes were skipped
+=== Chr 18 ===
+Analysis completed.
+NOTE: 0 / 132 genes were skipped
+=== Chr 19 ===
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr19:419056:422146:clu_17581.wgt.RDat SHC2 19 416582 460996 had 264 / 320 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr19:439030:440862:clu_17583.wgt.RDat SHC2 19 416582 460996 had 274 / 330 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr19:891149:893086:clu_17614.wgt.RDat MED16 19 867961 893218 had 416 / 471 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr19:1475257:1478653:clu_17669.wgt.RDat C19orf25 19 1461761 1479228 had 317 / 399 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr19:1918282:1923069:clu_17701.wgt.RDat SCAMP4 19 1905370 1926012 had 236 / 378 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr19:2097494:2098286:clu_17712.wgt.RDat IZUMO4 19 2096867 2099583 had 409 overlapping SNPs, but none with non-zero expression weights, try more SNPS or a different model
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr19:2138713:2151238:clu_17715.wgt.RDat AP3D1 19 2100986 2151556 had 219 / 415 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr19:3834981:3868963:clu_17807.wgt.RDat ZFR2 19 3804021 3869027 had 191 / 375 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr19:3852612:3855400:clu_17807.wgt.RDat ZFR2 19 3804021 3869027 had 185 / 364 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr19:3852612:3868963:clu_17807.wgt.RDat ZFR2 19 3804021 3869027 had 186 / 370 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr19:3855557:3868963:clu_17807.wgt.RDat ZFR2 19 3804021 3869027 had 185 / 369 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr19:6436475:6438458:clu_17931.wgt.RDat SLC25A23 19 6436431 6459781 had mean GWAS Z-score imputation r2 of 0.6448551 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr19:6436475:6444162:clu_17931.wgt.RDat SLC25A23 19 6436431 6459781 had mean GWAS Z-score imputation r2 of 0.5304296 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr19:6436479:6444162:clu_17931.wgt.RDat SLC25A23 19 6436431 6459781 had mean GWAS Z-score imputation r2 of 0.6160247 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr19:6438545:6438735:clu_17931.wgt.RDat SLC25A23 19 6436431 6459781 had mean GWAS Z-score imputation r2 of 0.6448482 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr19:6442170:6444162:clu_17931.wgt.RDat SLC25A23 19 6436431 6459781 had mean GWAS Z-score imputation r2 of 0.6449203 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr19:6443667:6444162:clu_17931.wgt.RDat SLC25A23 19 6436431 6459781 had mean GWAS Z-score imputation r2 of 0.6448831 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr19:16847561:16855232:clu_18415.wgt.RDat NWD1 19 16830786 16928774 had 380 overlapping SNPs, but none with non-zero expression weights, try more SNPS or a different model
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr19:51483743:51485023:clu_19607.wgt.RDat KLK7 19 51479734 51487320 had mean GWAS Z-score imputation r2 of 0.6998922 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr19:51483743:51485583:clu_19607.wgt.RDat KLK7 19 51479734 51487320 had mean GWAS Z-score imputation r2 of 0.3997844 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr19:51485170:51485583:clu_19607.wgt.RDat KLK7 19 51479734 51487320 had mean GWAS Z-score imputation r2 of 0.3997844 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr19:53233258:53238254:clu_19671.wgt.RDat ZNF611 19 53206065 53238307 had mean GWAS Z-score imputation r2 of 0.463929 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr19:53490099:53541023:clu_19682.wgt.RDat ZNF702P 19 53471503 53496784 had mean GWAS Z-score imputation r2 of 0.5640637 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr19:54611702:54617822:clu_19726.wgt.RDat TFPT 19 54610319 54619055 had mean GWAS Z-score imputation r2 of 0.6929587 at expression weight SNPs, skipping this gene.
+Analysis completed.
+NOTE: 24 / 289 genes were skipped
+=== Chr 20 ===
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr20:34214725:34215202:clu_22359.wgt.RDat CPNE1 20 34220232 34262539 had mean GWAS Z-score imputation r2 of 0.4759225 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr20:45023171:45035187:clu_22609.wgt.RDat ELMO2 20 44994689 45061704 had mean GWAS Z-score imputation r2 of 0.618438 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr20:62070073:62070951:clu_22887.wgt.RDat KCNQ2 20 62037541 62103993 had mean GWAS Z-score imputation r2 of 0.4503267 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr20:62320485:62321103:clu_22905.wgt.RDat RTEL1-TNFRSF6B 20 62289162 62330051 had 232 / 432 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr20:62507228:62514072:clu_22924.wgt.RDat TPD52L2 20 62496580 62522898 had 210 / 418 non-overlapping GWAS Z-scores, skipping this gene.
+Analysis completed.
+NOTE: 5 / 98 genes were skipped
+=== Chr 21 ===
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr21:30444309:30445852:clu_23071.wgt.RDat CCT8 21 30428647 30446010 had 429 overlapping SNPs, but none with non-zero expression weights, try more SNPS or a different model
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr21:45720073:45726564:clu_23372.wgt.RDat PFKL 21 45719924 45747261 had mean GWAS Z-score imputation r2 of 0.3029698 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr21:45725818:45726564:clu_23372.wgt.RDat PFKL 21 45719924 45747261 had mean GWAS Z-score imputation r2 of 0.3596443 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr21:45755687:45756707:clu_23380.wgt.RDat C21orf2 21 45748826 45759285 had mean GWAS Z-score imputation r2 of 0.4825583 at expression weight SNPs, skipping this gene.
+Analysis completed.
+NOTE: 4 / 65 genes were skipped
+=== Chr 22 ===
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr22:18894238:18897685:clu_20840.wgt.RDat DGCR6 22 18893540 18899601 had mean GWAS Z-score imputation r2 of 0.2823308 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr22:18894599:18897685:clu_20840.wgt.RDat DGCR6 22 18893540 18899601 had mean GWAS Z-score imputation r2 of 0.2823308 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr22:18907110:18907219:clu_20842.wgt.RDat PRODH 22 18900286 18924066 had mean GWAS Z-score imputation r2 of 0.3077917 at expression weight SNPs, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ_SPLICING/CMC.chr22:18958171:18958545:clu_20845.wgt.RDat DGCR5 22 18958010 19018742 had mean GWAS Z-score imputation r2 of 0.6184597 at expression weight SNPs, skipping this gene.
+Analysis completed.
+NOTE: 4 / 102 genes were skipped
