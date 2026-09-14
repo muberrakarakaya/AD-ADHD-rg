@@ -1,0 +1,70 @@
+========== Chr 1 ==========
+WARNING :  CMC.BRAIN.RNASEQ/CMC.TBX15.wgt.RDat TBX15 1 119425665 119532179 had 458 overlapping SNPs, but none with non-zero expression weights, try more SNPS or a different model
+Analysis completed.
+NOTE: 1 / 561 genes were skipped
+========== Chr 2 ==========
+WARNING :  CMC.BRAIN.RNASEQ/CMC.ING5.wgt.RDat ING5 2 242641455 242668896 had 209 / 234 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ/CMC.D2HGDH.wgt.RDat D2HGDH 2 242674029 242708231 had 209 / 221 non-overlapping GWAS Z-scores, skipping this gene.
+WARNING :  CMC.BRAIN.RNASEQ/CMC.LOC728323.wgt.RDat LOC728323 2 243030843 243102469 had no overlapping GWAS Z-scores, skipping this gene
+Analysis completed.
+NOTE: 3 / 390 genes were skipped
+========== Chr 3 ==========
+Analysis completed.
+NOTE: 0 / 324 genes were skipped
+========== Chr 4 ==========
+Analysis completed.
+NOTE: 0 / 267 genes were skipped
+========== Chr 5 ==========
+Analysis completed.
+NOTE: 0 / 311 genes were skipped
+========== Chr 6 ==========
+WARNING :  CMC.BRAIN.RNASEQ/CMC.LRRC16A.wgt.RDat LRRC16A 6 25279655 25620758 had 849 overlapping SNPs, but none with non-zero expression weights, try more SNPS or a different model
+Analysis completed.
+NOTE: 1 / 309 genes were skipped
+Results in the MHC are written to /Users/zehrakarakaya/Desktop/alz-adhd-rg/02_twas/expression/results/ad_twas_chr6.MHC , evaluate with caution due to complex LD structure
+========== Chr 7 ==========
+Analysis completed.
+NOTE: 0 / 298 genes were skipped
+========== Chr 8 ==========
+WARNING :  CMC.BRAIN.RNASEQ/CMC.ZNF16.wgt.RDat ZNF16 8 146155743 146176274 had mean GWAS Z-score imputation r2 of 0.4085736 at expression weight SNPs, skipping this gene.
+Analysis completed.
+NOTE: 1 / 213 genes were skipped
+========== Chr 9 ==========
+Analysis completed.
+NOTE: 0 / 201 genes were skipped
+========== Chr 10 ==========
+Analysis completed.
+NOTE: 0 / 273 genes were skipped
+========== Chr 11 ==========
+Analysis completed.
+NOTE: 0 / 301 genes were skipped
+========== Chr 12 ==========
+Analysis completed.
+NOTE: 0 / 267 genes were skipped
+========== Chr 13 ==========
+Analysis completed.
+NOTE: 0 / 113 genes were skipped
+========== Chr 14 ==========
+Analysis completed.
+NOTE: 0 / 162 genes were skipped
+========== Chr 15 ==========
+Analysis completed.
+NOTE: 0 / 193 genes were skipped
+========== Chr 16 ==========
+Analysis completed.
+NOTE: 0 / 200 genes were skipped
+========== Chr 17 ==========
+Analysis completed.
+NOTE: 0 / 284 genes were skipped
+========== Chr 18 ==========
+Analysis completed.
+NOTE: 0 / 86 genes were skipped
+========== Chr 19 ==========
+Analysis completed.
+NOTE: 0 / 320 genes were skipped
+========== Chr 20 ==========
+Analysis completed.
+NOTE: 0 / 128 genes were skipped
+========== Chr 21 ==========
+Analysis completed.
+NOTE: 0 / 61 genes were skipped
