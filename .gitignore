@@ -35,3 +35,4 @@ Thumbs.db
 02_twas/expression/results/*_twas_chr*.dat
 # Backups
 *_BACKUP_*
+02_twas/splicing/results/*_splicing_chr*.dat
