@@ -18,7 +18,7 @@ Alternatif splicing TWAS analizi, CMC.BRAIN.RNASEQ_SPLICING referans ağırlıkl
 | Kriter | Sayı |
 |---|---|
 | Test edilen cluster | 7,685 |
-| FDR < 0.05 | 32 |
+| FDR < 0.05 | 32 cluster (18 benzersiz gen) |
 | Bonferroni < 0.05 | 15 |
 
 Top cluster'lar:
@@ -32,7 +32,7 @@ Top cluster'lar:
 | Kriter | Sayı |
 |---|---|
 | Test edilen cluster | 7,549 |
-| FDR < 0.05 | 121 |
+| FDR < 0.05 | 121 cluster (73 benzersiz gen) |
 | Bonferroni < 0.05 | 12 |
 
 Top cluster'lar: CYHR1, LSM6 (3 cluster), RPLP2, XRN2, ICA1L

@@ -1893,7 +1893,8 @@ FUSION ile **7,685 splice varyantı** test edildi (22 kromozom, MHC hariç).
 
 | Kriter | Sayı |
 |---|---|
-| **FDR < 0.05** | **32** |
+| **FDR < 0.05 (cluster)** | **32** |
+| **FDR < 0.05 (benzersiz gen)** | **18** |
 | **Bonferroni < 0.05** | **15** |
 
 **Top 10 AD splice varyantları:**

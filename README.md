@@ -16,7 +16,7 @@ Comprehensive genetic analysis pipeline investigating the relationship between *
 |---|---|
 | LDSC genetic correlation | rg = 0.11 (SE = 0.24), p = 0.63 |
 | TWAS expression overlap | 1/114 genes shared (MPHOSPH9) |
-| TWAS splicing overlap | 1/153 clusters shared (ARL6IP4) |
+| TWAS splicing overlap | 2/153 clusters (1 gene: ARL6IP4) |
 
 ## Authors
 
@@ -62,11 +62,11 @@ alz-adhd-rg/
 
 ### 02 — TWAS Splicing
 
-| Analysis | Significant clusters (FDR<0.05) |
-|---|---|
-| AD | 32 (top: CLU, MTCH2, MAPT, TREM2) |
-| ADHD | 121 (top: CYHR1, LSM6, RPLP2) |
-| Overlap | 1 (ARL6IP4) |
+| Hastalık | Anlamlı splicing cluster | Benzersiz gen |
+|---|---:|---:|
+| AD | 32 (top: CLU, MTCH2, MAPT, TREM2) | 18 |
+| ADHD | 121 | 73 |
+| Overlap | 2 cluster | 1 gen (ARL6IP4) |
 
 ## Data Sources
 

@@ -16,7 +16,7 @@ Beyin dokusu referans ağırlıkları kullanılarak FUSION (Gusev et al. 2016) i
 | Analiz | AD significant (FDR<0.05) | ADHD significant (FDR<0.05) | Overlap |
 |---|---|---|---|
 | Expression | 29 | 85 | 1 (MPHOSPH9) |
-| Splicing | 32 | 121 | 1 (ARL6IP4) |
+| Splicing | 32 cluster (18 gen) | 121 cluster (73 gen) | 1 gen (ARL6IP4) |
 
 **Ana bulgu:** Hem expression hem splicing düzeyinde AD ve ADHD arasında anlamlı genetik paylaşım bulunamadı. Bu bulgu LDSC (rg=0.11, p=0.63) ile tutarlıdır.
 
