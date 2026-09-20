@@ -1,0 +1,17 @@
+Sütunlar (AD): PANEL, FILE, ID, CHR, P0, P1, HSQ, BEST.GWAS.ID, BEST.GWAS.Z, EQTL.ID, EQTL.R2, EQTL.Z, EQTL.GWAS.Z, NSNP, NWGT, MODEL, MODELCV.R2, MODELCV.PV, TWAS.Z, TWAS.P 
+Toplam satır: AD = 5382 | ADHD = 5382 
+
+FDR sütunu var mı? (AD): FALSE 
+FDR sütunu var mı? (ADHD): FALSE 
+
+=== p.adjust FDR < 0.05 ===
+AD: 29 | ADHD: 85 | Ortak: 1 
+İlk 5 ortak: MPHOSPH9 
+
+=== Bonferroni ===
+AD: 11 | ADHD: 19 | Ortak: 0 
+
+=== P < 0.05 ===
+AD: 523 | ADHD: 663 | Ortak: 84 
+
+NA (AD): 6 | NA (ADHD): 136 

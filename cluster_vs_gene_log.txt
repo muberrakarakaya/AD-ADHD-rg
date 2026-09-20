@@ -1,0 +1,16 @@
+=== AD (FDR<0.05) ===
+Satır (feature): 32 
+Benzersiz cluster (FILE): 32 
+Benzersiz ID (gen): 18 
+
+=== ADHD (FDR<0.05) ===
+Satır: 121 
+Benzersiz cluster (FILE): 121 
+Benzersiz ID (gen): 73 
+
+=== Cluster ortak ===
+AD cluster: 32 | ADHD cluster: 121 | Ortak cluster: 2 
+
+=== Gen ortak ===
+AD gen: 18 | ADHD gen: 73 | Ortak gen: 1 
+Ortak genler: ARL6IP4 

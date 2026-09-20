@@ -1,0 +1,11 @@
+AD satır: 7695 | ADHD satır: 7695 
+Kaydedildi: 02_twas/splicing/figures/main/venn_AD_ADHD_splicing_clusters 
+Kaydedildi: 02_twas/splicing/figures/main/venn_AD_ADHD_splicing_genes 
+Kaydedildi: scatter_Z_AD_vs_ADHD_splicing.pdf/png
+
+=== ÖZET ===
+Toplam ortak cluster: 7546 
+Her iki hastalıkta anlamlı (Both): 2 
+Sadece AD: 30 
+Sadece ADHD: 119 
+Korelasyon r: 4e-04 
