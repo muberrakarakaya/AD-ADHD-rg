@@ -36,3 +36,22 @@ Thumbs.db
 # Backups
 *_BACKUP_*
 02_twas/splicing/results/*_splicing_chr*.dat
+
+# VennDiagram temporary logs
+VennDiagram.*.log
+
+# Diagnostic logs (isteğe bağlı)
+*.log
+
+# OS
+.DS_Store
+
+# R
+.Rhistory
+.RData
+
+# ===== PWAS =====
+05_pwas/data/pQTL_weights/
+05_pwas/results/pwas_output/*.dat
+05_pwas/logs/
+05_pwas/results/pwas_output_test/
