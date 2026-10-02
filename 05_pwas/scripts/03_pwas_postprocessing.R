@@ -1,4 +1,5 @@
-# 03_pwas_postprocessing.R — PWAS sonuç analizi + eski TWAS karşılaştırması
+# 03_pwas_postprocessing.R — PWAS results analysis (sex-stratified)
+# Compares AD vs ADHD at protein level, contrasts with old TWAS
 
 suppressPackageStartupMessages({
   library(data.table)
@@ -14,104 +15,109 @@ tab_dir <- file.path(PWAS, "results", "tables")
 fig_dir <- file.path(PWAS, "results", "figures")
 old_dir <- file.path(PWAS, "results", "old_twas_reference")
 
-# PWAS sonuçları
-ad_pwas   <- fread(file.path(out_dir, "AD_pwas_all.dat"))
-adhd_pwas <- fread(file.path(out_dir, "ADHD_pwas_all.dat"))
+dir.create(tab_dir, showWarnings = FALSE, recursive = TRUE)
+dir.create(fig_dir, showWarnings = FALSE, recursive = TRUE)
 
-cat("==========================================\n")
-cat("PWAS SONUÇ ANALİZİ\n")
-cat("==========================================\n")
-cat("AD protein  :", nrow(ad_pwas), "\n")
-cat("ADHD protein:", nrow(adhd_pwas), "\n\n")
+# Helper: extract gene symbol from Ensembl ID
+sym <- function(x) sub("^ENSG[0-9]+[.]", "", x)
 
-# Bonferroni
-bonf_ad   <- 0.05 / nrow(ad_pwas)
-bonf_adhd <- 0.05 / nrow(adhd_pwas)
+# ============================================================
+# Load all 4 cohorts
+# ============================================================
+cohorts <- c("AD_female", "ADHD_female", "AD_male", "ADHD_male")
+results <- list()
 
-ad_sig   <- ad_pwas   %>% filter(!is.na(TWAS.P), TWAS.P < bonf_ad)
-adhd_sig <- adhd_pwas %>% filter(!is.na(TWAS.P), TWAS.P < bonf_adhd)
+for (nm in cohorts) {
+  f <- file.path(out_dir, paste0(nm, "_all.dat"))
+  dt <- fread(f)
+  dt <- dt[!is.na(TWAS.P)]
+  dt[, FDR := p.adjust(TWAS.P, "BH")]
+  dt[, SYMBOL := sym(ID)]
 
-cat("=== BONFERRONI ===\n")
-cat("AD  :", nrow(ad_sig), "protein (eşik:", signif(bonf_ad, 3), ")\n")
-cat("ADHD:", nrow(adhd_sig), "protein (eşik:", signif(bonf_adhd, 3), ")\n\n")
+  bonf <- 0.05 / nrow(dt)
+  sig_bonf <- dt[TWAS.P < bonf]
+  sig_fdr  <- dt[FDR < 0.05]
 
-# FDR
-ad_fdr <- ad_pwas %>%
-  filter(!is.na(TWAS.P)) %>%
-  mutate(FDR = p.adjust(TWAS.P, "BH")) %>%
-  filter(FDR < 0.05)
+  cat(sprintf("\n=== %s ===\n", nm))
+  cat(sprintf("Tested     : %d\n", nrow(dt)))
+  cat(sprintf("Bonf thresh: %.2e\n", bonf))
+  cat(sprintf("Bonf hits  : %d\n", nrow(sig_bonf)))
+  cat(sprintf("FDR hits   : %d\n", nrow(sig_fdr)))
 
-adhd_fdr <- adhd_pwas %>%
-  filter(!is.na(TWAS.P)) %>%
-  mutate(FDR = p.adjust(TWAS.P, "BH")) %>%
-  filter(FDR < 0.05)
+  results[[nm]] <- list(all = dt, bonf = sig_bonf, fdr = sig_fdr)
 
-cat("=== FDR < 0.05 ===\n")
-cat("AD  :", nrow(ad_fdr), "protein\n")
-cat("ADHD:", nrow(adhd_fdr), "protein\n\n")
-
-# Ortak
-common_bonf <- intersect(ad_sig$ID, adhd_sig$ID)
-common_fdr  <- intersect(ad_fdr$ID, adhd_fdr$ID)
-
-cat("=== ORTAK PROTEİNLER ===\n")
-cat("Bonferroni bazlı:", length(common_bonf), "\n")
-if (length(common_bonf) > 0) print(common_bonf)
-cat("FDR bazlı       :", length(common_fdr), "\n")
-if (length(common_fdr) > 0) print(common_fdr)
-cat("\n")
-
-# Eski TWAS karşılaştırması
-ad_twas_file   <- file.path(old_dir, "alz_twas_significant_genes.txt")
-adhd_twas_file <- file.path(old_dir, "adhd_twas_significant_genes.txt")
-
-if (file.exists(ad_twas_file)) {
-  old_ad <- fread(ad_twas_file)
-  cat("=== ESKİ TWAS (AD) vs YENİ PWAS ===\n")
-  cat("Eski TWAS anlamlı:", nrow(old_ad), "gen\n")
-  cat("Her ikisinde var  :", length(intersect(old_ad$ID, ad_fdr$ID)), "\n")
-  cat("Sadece PWAS'ta    :", length(setdiff(ad_fdr$ID, old_ad$ID)), "\n\n")
+  fwrite(sig_bonf, file.path(tab_dir, paste0(nm, "_bonf.csv")))
+  fwrite(sig_fdr,  file.path(tab_dir, paste0(nm, "_FDR.csv")))
 }
 
-if (file.exists(adhd_twas_file)) {
-  old_adhd <- fread(adhd_twas_file)
-  cat("=== ESKİ TWAS (ADHD) vs YENİ PWAS ===\n")
-  cat("Eski TWAS anlamlı:", nrow(old_adhd), "gen\n")
-  cat("Her ikisinde var  :", length(intersect(old_adhd$ID, adhd_fdr$ID)), "\n")
-  cat("Sadece PWAS'ta    :", length(setdiff(adhd_fdr$ID, old_adhd$ID)), "\n\n")
-}
+# ============================================================
+# Overlap analysis (by gene symbol)
+# ============================================================
+cat("\n=== OVERLAP ANALYSIS (FDR<0.05, by gene symbol) ===\n")
 
-# Kaydet
-fwrite(ad_sig,    file.path(tab_dir, "AD_PWAS_bonferroni.csv"))
-fwrite(adhd_sig,  file.path(tab_dir, "ADHD_PWAS_bonferroni.csv"))
-fwrite(ad_fdr,    file.path(tab_dir, "AD_PWAS_FDR.csv"))
-fwrite(adhd_fdr,  file.path(tab_dir, "ADHD_PWAS_FDR.csv"))
+f_ov <- intersect(results$AD_female$fdr$SYMBOL, results$ADHD_female$fdr$SYMBOL)
+cat(sprintf("Female  AD & ADHD: %d\n", length(f_ov)))
+if (length(f_ov) > 0) print(f_ov)
 
-# Manhattan plot
+m_ov <- intersect(results$AD_male$fdr$SYMBOL, results$ADHD_male$fdr$SYMBOL)
+cat(sprintf("Male    AD & ADHD: %d\n", length(m_ov)))
+if (length(m_ov) > 0) print(m_ov)
+
+ad_all   <- unique(c(results$AD_female$fdr$SYMBOL, results$AD_male$fdr$SYMBOL))
+adhd_all <- unique(c(results$ADHD_female$fdr$SYMBOL, results$ADHD_male$fdr$SYMBOL))
+comb_ov  <- intersect(ad_all, adhd_all)
+
+cat(sprintf("Combined AD:   %d unique proteins\n", length(ad_all)))
+cat(sprintf("Combined ADHD: %d unique proteins\n", length(adhd_all)))
+cat(sprintf("Combined AD & ADHD: %d\n", length(comb_ov)))
+if (length(comb_ov) > 0) print(comb_ov)
+
+# ============================================================
+# TWAS vs PWAS comparison
+# ============================================================
+cat("\n=== TWAS vs PWAS (by gene symbol) ===\n")
+
+old_ad   <- fread(file.path(old_dir, "alz_twas_significant_genes.txt"))
+old_adhd <- fread(file.path(old_dir, "adhd_twas_significant_genes.txt"))
+
+ov_ad   <- intersect(old_ad$ID, ad_all)
+ov_adhd <- intersect(old_adhd$ID, adhd_all)
+
+cat(sprintf("AD   TWAS(%d) vs PWAS(%d): %d overlap\n",
+            nrow(old_ad), length(ad_all), length(ov_ad)))
+if (length(ov_ad) > 0) print(ov_ad)
+
+cat(sprintf("\nADHD TWAS(%d) vs PWAS(%d): %d overlap\n",
+            nrow(old_adhd), length(adhd_all), length(ov_adhd)))
+if (length(ov_adhd) > 0) print(ov_adhd)
+
+# ============================================================
+# Manhattan plots
+# ============================================================
 plot_manhattan <- function(dt, title) {
-  dt <- dt %>%
-    filter(!is.na(CHR), !is.na(TWAS.P), TWAS.P > 0) %>%
-    mutate(CHR = as.numeric(CHR)) %>%
-    filter(!is.na(CHR)) %>%
-    arrange(CHR, TWAS.P) %>%
-    mutate(cum = seq_len(n()))
+  dt <- copy(dt)
+  dt <- dt[!is.na(CHR) & !is.na(TWAS.P) & TWAS.P > 0]
+  dt[, CHR := as.numeric(CHR)]
+  dt <- dt[!is.na(CHR)]
+  setorder(dt, CHR, TWAS.P)
+  dt[, cum := seq_len(.N)]
 
   ggplot(dt, aes(x = cum, y = -log10(TWAS.P), color = factor(CHR %% 2))) +
     geom_point(size = 0.6, alpha = 0.7) +
     geom_hline(yintercept = -log10(0.05 / nrow(dt)),
                color = "red", linetype = "dashed") +
     scale_color_manual(values = c("gray40", "steelblue")) +
-    labs(title = title, x = "Kromozom", y = "-log10(P)") +
+    labs(title = title, x = "Chromosome", y = "-log10(P)") +
     theme_minimal() + theme(legend.position = "none")
 }
 
-ggsave(file.path(fig_dir, "AD_PWAS_manhattan.png"),
-       plot_manhattan(ad_pwas, "AD PWAS"),
-       width = 14, height = 5, dpi = 300)
-ggsave(file.path(fig_dir, "ADHD_PWAS_manhattan.png"),
-       plot_manhattan(adhd_pwas, "ADHD PWAS"),
-       width = 14, height = 5, dpi = 300)
+for (nm in cohorts) {
+  p <- plot_manhattan(results[[nm]]$all, paste0(nm, " — PWAS"))
+  ggsave(file.path(fig_dir, paste0(nm, "_manhattan.png")),
+         p, width = 14, height = 5, dpi = 300)
+  cat(sprintf("Saved: %s_manhattan.png\n", nm))
+}
 
-cat("✅ Postprocessing tamamlandı\n")
-cat("Tablolar:", tab_dir, "\n")
-cat("Figürler:", fig_dir, "\n")
+cat("\n✅ Postprocessing complete\n")
+cat("Tables: ", tab_dir, "\n")
+cat("Figures:", fig_dir, "\n")

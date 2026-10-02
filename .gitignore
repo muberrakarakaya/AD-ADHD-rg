@@ -55,3 +55,9 @@ VennDiagram.*.log
 05_pwas/results/pwas_output/*.dat
 05_pwas/logs/
 05_pwas/results/pwas_output_test/
+05_pwas/results/pwas_test_pqtl/
+05_pwas/results/pwas_output/*.dat
+05_pwas/data/pQTL_weights/
+
+# PWAS output directory (all contents)
+05_pwas/results/pwas_output/
