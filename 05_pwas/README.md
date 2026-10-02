@@ -116,6 +116,48 @@ protein level because neither protein is captured by the Wingo et al.
 a **conservative** finding: at minimum, no shared protein-level signal
 exists among the ~4,200 proteins that WERE testable.
 
+## Terminology note: gene symbols vs proteins
+
+FUSION PWAS output uses gene symbols in the `ID` column because pQTL
+weights are keyed by Ensembl gene ID. However, each `ID` represents the
+**protein product** of that gene:
+
+- `ENSG00000073008.PVR` → the **PVR protein** (not just the gene)
+- `ENSG00000186868.MAPT` → the **Tau protein** (MAPT gene product)
+
+This is why PWAS results are reported as **protein-level signals**, while
+Expression TWAS results are reported as **mRNA-level signals** and
+Splicing TWAS results as **isoform-level signals** — even though all
+three use the same gene symbol in their output.
+
+### Molecular layer per analysis
+
+| Layer | What is measured | Output ID |
+|---|---|---|
+| Expression TWAS | mRNA abundance | Gene symbol (e.g. `PVR`) |
+| Splicing TWAS | Isoform ratio | Gene symbol (e.g. `PVR`) |
+| **PWAS** | **Protein abundance** | `ENSG...GENE` (e.g. `ENSG00000073008.PVR`) |
+
+### What does "TWAS ∩ PWAS overlap" mean?
+
+When both layers show significance for the same gene, this indicates the
+genetic association is **conserved from transcription to translation** —
+i.e., the mRNA-level signal is not lost post-transcriptionally.
+
+| Gene | Protein (UniProt) | TWAS (mRNA) | PWAS (protein) | Meaning |
+|---|---|---|---|---|
+| `PVR` | P30536 | ✅ | ✅ | Signal conserved to protein |
+| `MAPT` | P10636 | ✅ | ✅ | Tau protein confirmed |
+| `CLPTM1` | O96005 | ✅ | ✅ | APOE region, conserved |
+| `ACE` | P12821 | ✅ | ✅ | Angiotensin-converting enzyme |
+| `ACADVL` | P49748 | ✅ | ✅ | Mitochondrial FAO enzyme |
+
+This cross-layer validation strengthens confidence: the AD risk genes
+identified at mRNA level are **not artefacts** — they are confirmed at
+the protein level.
+
+---
+
 ## Scientific Interpretation
 
 PWAS adds a **5th independent line of evidence** for the negative result:
