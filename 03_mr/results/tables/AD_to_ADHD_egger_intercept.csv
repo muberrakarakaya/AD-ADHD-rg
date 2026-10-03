@@ -1,0 +1,2 @@
+id.exposure,id.outcome,outcome,exposure,egger_intercept,se,pval
+AD,ADHD,ADHD,AD,0.00326261705993403,0.00318038503049263,0.319336084061309

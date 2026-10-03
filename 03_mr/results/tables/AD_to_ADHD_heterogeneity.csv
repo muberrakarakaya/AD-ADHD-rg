@@ -1,0 +1,3 @@
+id.exposure,id.outcome,outcome,exposure,method,Q,Q_df,Q_pval
+AD,ADHD,ADHD,AD,MR Egger,12.6963144723946,17,0.756266574570819
+AD,ADHD,ADHD,AD,Inverse variance weighted,13.7486950013199,18,0.745320355882432

@@ -88,3 +88,17 @@ REPORT.html
 AD-ADHD-rg-Report.pdf
 REPORT.html
 generate_report.py
+
+# MR data (symlinks to large files)
+03_mr/data/gwas/*.txt
+
+# MR intermediate
+03_mr/data/plink/*.log
+03_mr/data/plink/*.nosex
+03_mr/data/plink/*.assoc.txt
+03_mr/data/plink/*.clumped
+03_mr/data/gwas/*.txt
+03_mr/data/*_preclump.tsv
+03_mr/data/*_in_*.tsv
+03_mr/data/*_clumped.tsv
+03_mr/logs/
