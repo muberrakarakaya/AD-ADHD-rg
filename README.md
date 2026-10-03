@@ -48,19 +48,20 @@ strongest evidence at the Bonferroni level:
 ## Repository Structure
 
 alz-adhd-rg/
- README.md
- CONTRIBUTING.md
- LICENSE MIT License
- analysis_master.Rmd Main pipeline (narrative + code)
- 00_common/ Shared references (LDREF, eur_w_ld_chr, dbsnp)
- 01_ldsc/ LD Score Regression ( Completed)
- 02_twas/ TWAS ( Completed)
- → expression/ Expression TWAS (FUSION, CMC brain eQTL)
- → splicing/ Splicing TWAS (FUSION, CMC brain splicing)
- 03_mr/ Mendelian Randomization ( Planned)
- 04_prs/ Polygenic Risk Scores ( Planned)
- 05_pwas/ PWAS ( Completed, Wingo 2022 brain pQTL)
- 06_smr/ SMR + HEIDI ( Completed, PsychENCODE eQTL)
+|-- README.md
+|-- CONTRIBUTING.md
+|-- LICENSE MIT License
+|-- analysis_master.Rmd Main pipeline (narrative + code)
+|-- 00_common/ Shared references (LDREF, eur_w_ld_chr, dbsnp)
+|-- 01_ldsc/ LD Score Regression [Completed]
+|-- 02_twas/ TWAS [Completed]
+| |-- expression/ Expression TWAS (FUSION, CMC brain eQTL)
+| |-- splicing/ Splicing TWAS (FUSION, CMC brain splicing)
+|-- 03_mr/ Mendelian Randomization [Planned]
+|-- 04_prs/ Polygenic Risk Scores [Planned]
+|-- 05_pwas/ PWAS [Completed, Wingo 2022 brain pQTL]
+|-- 06_smr/ SMR + HEIDI [Completed, PsychENCODE eQTL]
+
 
 
 ## Main Results
@@ -200,13 +201,14 @@ bash 01_run_smr_ad.sh
 bash 02_run_smr_adhd.sh
 Rscript 03_postprocess_smr.R
 Rscript 04_overlap_analysis.R
+```
 
 ## Critical Notes
 
 - **Turkish locale:** All `awk` commands use `LC_ALL=C` to handle decimal separators correctly.
 - **FDR calculation:** Uses `n = sum(!is.na(TWAS.P))` to exclude NA values.
 - **Multi-allelic SNPs:** 1,662 incompatible rsIDs removed before LDSC `--rg`.
-- **AD h?? in rg context:** 0.0072 (vs 0.0672 standalone) — interpret rg with caution.
+- **AD h² in rg context:** 0.0072 (vs 0.0672 standalone) — interpret rg with caution.
 - **MHC region:** Analyzed separately due to complex LD structure (0 significant in both traits).
 - **Data availability:** Raw GWAS files, reference panels, and third-party software are not tracked in this repository due to size and license restrictions. See `## References` for download sources.
 - **SMR on macOS ARM64: -DBUILD_WITH_MIMALLOC=OFF is required; otherwise SIGABRT due to malloc zone/interpose conflicts with OpenMP.
@@ -265,7 +267,7 @@ MIT License — see [LICENSE](LICENSE) file for details.
 
 ## Contact
 
-- **M??berra Karakaya** — muberrakarakaya0@gmail.com
+- **Müberra Karakaya** — muberrakarakaya0@gmail.com
 - **GitHub Issues** — for bug reports and feature requests
 
 ---
