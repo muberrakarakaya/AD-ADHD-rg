@@ -102,3 +102,6 @@ generate_report.py
 03_mr/data/*_in_*.tsv
 03_mr/data/*_clumped.tsv
 03_mr/logs/
+
+# Local pipeline document (not tracked)
+analysis_master.Rmd
