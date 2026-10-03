@@ -47,22 +47,22 @@ strongest evidence at the Bonferroni level:
 
 ## Repository Structure
 
+```
 alz-adhd-rg/
-|-- README.md
-|-- CONTRIBUTING.md
-|-- LICENSE MIT License
-|-- analysis_master.Rmd Main pipeline (narrative + code)
-|-- 00_common/ Shared references (LDREF, eur_w_ld_chr, dbsnp)
-|-- 01_ldsc/ LD Score Regression [Completed]
-|-- 02_twas/ TWAS [Completed]
-| |-- expression/ Expression TWAS (FUSION, CMC brain eQTL)
-| |-- splicing/ Splicing TWAS (FUSION, CMC brain splicing)
-|-- 03_mr/ Mendelian Randomization [Planned]
-|-- 04_prs/ Polygenic Risk Scores [Planned]
-|-- 05_pwas/ PWAS [Completed, Wingo 2022 brain pQTL]
-|-- 06_smr/ SMR + HEIDI [Completed, PsychENCODE eQTL]
-
-
+├── README.md
+├── CONTRIBUTING.md
+├── LICENSE                      MIT License
+├── analysis_master.Rmd          Main pipeline (narrative + code)
+├── 00_common/                   Shared references (LDREF, eur_w_ld_chr, dbsnp)
+├── 01_ldsc/                     LD Score Regression [Completed]
+├── 02_twas/                     TWAS [Completed]
+│   ├── expression/              Expression TWAS (FUSION, CMC brain eQTL)
+│   └── splicing/                Splicing TWAS (FUSION, CMC brain splicing)
+├── 03_mr/                       Mendelian Randomization [Planned]
+├── 04_prs/                      Polygenic Risk Scores [Planned]
+├── 05_pwas/                     PWAS [Completed, Wingo 2022 brain pQTL]
+└── 06_smr/                      SMR + HEIDI [Completed, PsychENCODE eQTL]
+```
 
 ## Main Results
 
