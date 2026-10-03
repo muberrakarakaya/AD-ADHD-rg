@@ -105,3 +105,9 @@ generate_report.py
 
 # Local pipeline document (not tracked)
 analysis_master.Rmd
+
+# Empty GO/KEGG figures (FDR = 0, nominal only)
+07_go_kegg/results/figures/AD_GO_CC_dotplot.png
+07_go_kegg/results/figures/AD_KEGG_dotplot.png
+07_go_kegg/results/figures/ADHD_GO_BP_dotplot.png
+07_go_kegg/results/figures/ADHD_GO_CC_dotplot.png
