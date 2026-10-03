@@ -61,3 +61,12 @@ VennDiagram.*.log
 
 # PWAS output directory (all contents)
 05_pwas/results/pwas_output/
+
+# SMR outputs
+06_smr/results/smr_ad/*.smr
+06_smr/results/smr_adhd/*.smr
+06_smr/logs/
+06_smr/data/eqtl/
+
+# SMR binary (symlink, machine-specific)
+06_smr/scripts/smr
