@@ -70,3 +70,21 @@ VennDiagram.*.log
 
 # SMR binary (symlink, machine-specific)
 06_smr/scripts/smr
+
+# SMR test outputs and intermediate directories
+06_smr/results/smr_ad/
+06_smr/results/smr_adhd/
+06_smr/results/test_*.smr
+06_smr/results/test_*.snp_failed_freq_ck.list
+
+# HTML reports (large)
+REPORT.html
+*.html
+
+# Large PDF reports (optional — uncomment if not wanted)
+# AD-ADHD-rg-Report.pdf
+
+# Report artifacts (not tracked)
+AD-ADHD-rg-Report.pdf
+REPORT.html
+generate_report.py
