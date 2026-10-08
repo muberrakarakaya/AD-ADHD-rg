@@ -109,3 +109,37 @@ with OpenMP and Apple Silicon.
 - Wang et al. (2021) Nature Genetics  PsychENCODE eQTL
 - Bellenguez et al. (2022) Nature Genetics  AD GWAS
 - Demontis et al. (2023) Nature Genetics  ADHD GWAS
+
+---
+
+## Sample Sizes
+
+Two AD GWAS references were used:
+
+| Analysis | AD GWAS | N | Directory |
+|---|---|---:|---|
+| Main SMR | Wightman 2021 (PGC-ALZ2, excluding UKB+23andMe) | 74,004 | `smr_ad/` |
+| Sensitivity | Bellenguez 2022 (EADB) | 487,511 | `smr_ad_bellenguez/` |
+| ADHD | Demontis 2023 | 189,782 | `smr_adhd/` |
+
+### Note on N label in `alz_gwas_h.ma`
+
+The portal file (`alzheimers_portal_r.txt`) contained a fixed `N=54,000`
+label due to a portal conversion bug. However, **SMR uses beta/se/p for
+association testing** and N only for optional filtering via `--n-min`.
+Since `--n-min` was not specified in the SMR commands, **N was never used
+for filtering** — the results are valid regardless of the N label.
+
+Evidence from SMR logs: no "Removed X SNPs with N <" messages appeared
+in any chromosome log.
+
+### HEIDI Quality (Wightman analysis, 5,500 probes)
+
+| Category | Count | % |
+|---|---:|---:|
+| HEIDI passed (p>0.05, nsnp≥3) | 3,184 | 58% |
+| HEIDI NA (insufficient SNPs) | 2,105 | 38% |
+| HEIDI failed (p<0.05) | 211 | 4% |
+
+The 38% NA rate is normal for cis-eQTL analyses (some genes lack
+sufficient overlapping SNPs for the HEIDI test).

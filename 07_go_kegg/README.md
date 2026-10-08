@@ -87,7 +87,8 @@ almost no FDR-significant enrichment. Three factors explain this:
 
 | GWAS | N |
 |---|---:|
-| AD (Bellenguez 2022) | 1,126,563 |
+| AD (Wightman 2021, excluding UKB+23andMe) | 74,004 |
+| ADHD (Demontis 2023) | 189,782 |
 | ADHD (Demontis 2023) | 225,534 |
 
 AD GWAS is **5x larger** -> stronger per-SNP signals -> more coherent
