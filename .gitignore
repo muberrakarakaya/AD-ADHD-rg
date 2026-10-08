@@ -111,3 +111,6 @@ analysis_master.Rmd
 07_go_kegg/results/figures/AD_KEGG_dotplot.png
 07_go_kegg/results/figures/ADHD_GO_BP_dotplot.png
 07_go_kegg/results/figures/ADHD_GO_CC_dotplot.png
+
+# Bellenguez SMR raw outputs (per-chromosome)
+06_smr/results/smr_ad_bellenguez/smr_ad_chr*
