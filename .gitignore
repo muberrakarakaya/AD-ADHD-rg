@@ -114,3 +114,11 @@ analysis_master.Rmd
 
 # Bellenguez SMR raw outputs (per-chromosome)
 06_smr/results/smr_ad_bellenguez/smr_ad_chr*
+
+# Raw PGS scoring files (large, re-downloadable from PGS Catalog)
+04_prs/data/PGS002746_hmPOS_GRCh37.txt
+04_prs/data/PGS003753_GRCh37.txt.gz
+04_prs/data/PGS003753_raw.txt.gz
+04_prs/data/PGS005389_GRCh37.txt.gz
+04_prs/data/PGS005390_GRCh37.txt.gz
+04_prs/data/PGS005391_GRCh37.txt.gz
