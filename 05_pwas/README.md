@@ -164,7 +164,7 @@ PWAS adds a **5th independent line of evidence** for the negative result:
 
 | Layer | AD ∩ ADHD |
 |---|---|
-| LDSC (genetic correlation) | rg = 0.03 (p=0.53) |
+| LDSC (genetic correlation) | rg = 0.11 (p = 0.63); Bellenguez sensitivity: rg = −0.02 (p = 0.31) |
 | MR (causality) | OR ≈ 1.0 |
 | Expression TWAS (mRNA) | 1 gene (MPHOSPH9) |
 | Splicing TWAS (isoform) | 1 gene (ARL6IP4) |
