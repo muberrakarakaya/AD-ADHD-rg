@@ -106,9 +106,7 @@ with OpenMP and Apple Silicon.
 ## References
 
 - Zhu et al. (2016) Nature Genetics  SMR methodology
-- Wang D, et al. (2018). Comprehensive functional genomic resource and
-  integrative model for the human brain. *Science* 362(6420):eaat8464.
-  (PsychENCODE eQTL) 
+- Wang et al. (2018) Science  PsychENCODE eQTL 
 - Bellenguez et al. (2022) Nature Genetics  AD GWAS
 - Demontis et al. (2023) Nature Genetics  ADHD GWAS
 
