@@ -2,56 +2,60 @@
 
 ## Overview
 
-Alternatif splicing TWAS analizi, CMC.BRAIN.RNASEQ_SPLICING referans ağırlıkları kullanılarak FUSION ile yapıldı. Her gen için birden fazla splice cluster'ı test edildi.
+Alternative splicing TWAS analysis performed with FUSION using
+CMC.BRAIN.RNASEQ_SPLICING reference weights. Multiple splice clusters
+were tested per gene.
 
 ## Pipeline
 
-1. GWAS -> FUSION formatı (HM3 filtreli; expression ile aynı)
-2. FUSION çalıştırma (22 kromozom x 7,782 cluster)
-3. Sonuçları birleştir + FDR
-4. Figürler: volcano, Manhattan, Venn, scatter
+1. GWAS → FUSION format (HapMap3-filtered; same as expression)
+2. FUSION run (22 chromosomes × 7,782 clusters)
+3. Combine results + FDR
+4. Figures: volcano, Manhattan, Venn, scatter
 
 ## Key Results
 
 ### AD Splicing
 
-| Kriter | Sayı |
+| Criterion | Count |
 |---|---|
-| Test edilen cluster | 7,685 |
-| FDR < 0.05 | 32 cluster (18 benzersiz gen) |
+| Clusters tested | 7,685 |
+| FDR < 0.05 | 32 clusters (18 unique genes) |
 | Bonferroni < 0.05 | 15 |
 
-Top cluster'lar:
-- CLU (chr8): p = 3.8e-20 - clusterin, bilinen AD risk geni
-- MTCH2 (chr11): 3 cluster - mitokondriyal
+Top clusters:
+- CLU (chr8): p = 3.8e-20 — clusterin, known AD risk gene
+- MTCH2 (chr11): 3 clusters — mitochondrial
 - MAPT (chr17): tau
-- TREM2 (chr6): immün reseptör
+- TREM2 (chr6): immune receptor
 
 ### ADHD Splicing
 
-| Kriter | Sayı |
+| Criterion | Count |
 |---|---|
-| Test edilen cluster | 7,549 |
-| FDR < 0.05 | 121 cluster (73 benzersiz gen) |
+| Clusters tested | 7,549 |
+| FDR < 0.05 | 121 clusters (73 unique genes) |
 | Bonferroni < 0.05 | 12 |
 
-Top cluster'lar: CYHR1, LSM6 (3 cluster), RPLP2, XRN2, ICA1L
+Top clusters: CYHR1, LSM6 (3 clusters), RPLP2, XRN2, ICA1L
 
 ### AD vs ADHD Comparison
 
-| Metrik | Değer |
+| Metric | Value |
 |---|---|
-| Ortak gen (FDR<0.05) | 1 (ARL6IP4) |
+| Shared genes (FDR < 0.05) | 1 (ARL6IP4) |
 | Pearson r (Z-scores) | 0.00 (p = 0.97) |
 
-Yorum: Anlamlı genetik paylaşım yok - expression TWAS ve LDSC ile tutarlı.
+Interpretation: no significant genetic sharing — consistent with
+expression TWAS and LDSC.
 
 ## Cross-Analysis Consistency
 
-LSM6 ve RPLP2 hem expression hem splicing'de anlamlı - bu, pipeline'ın tutarlılığını gösterir.
+LSM6 and RPLP2 are significant in both expression and splicing — this
+demonstrates the pipeline's internal consistency.
 
 ## Files
 
-- scripts/ - 6 modüler script
-- results/ - Combined results
-- figures/main/ - 12 publication-ready figür (PNG + PDF)
+- `scripts/` — 6 modular scripts
+- `results/` — combined results
+- `figures/main/` — 12 publication-ready figures (PNG + PDF)
