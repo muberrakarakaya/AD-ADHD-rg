@@ -81,7 +81,7 @@ SMR adds the 6th independent line of evidence:
 
 | Layer | AD n ADHD |
 |---|---|
-| LDSC (genetic correlation) | rg = 0.03 (p=0.53) |
+| LDSC (genetic correlation) | rg = 0.11 (p = 0.63); Bellenguez sensitivity: rg = −0.02 (p = 0.31) |
 | MR (causality) | OR ~ 1.0 |
 | Expression TWAS (mRNA) | 1 gene (MPHOSPH9) |
 | Splicing TWAS (isoform) | 1 gene (ARL6IP4) |
@@ -106,7 +106,9 @@ with OpenMP and Apple Silicon.
 ## References
 
 - Zhu et al. (2016) Nature Genetics  SMR methodology
-- Wang et al. (2021) Nature Genetics  PsychENCODE eQTL
+- Wang D, et al. (2018). Comprehensive functional genomic resource and
+  integrative model for the human brain. *Science* 362(6420):eaat8464.
+  (PsychENCODE eQTL) 
 - Bellenguez et al. (2022) Nature Genetics  AD GWAS
 - Demontis et al. (2023) Nature Genetics  ADHD GWAS
 
