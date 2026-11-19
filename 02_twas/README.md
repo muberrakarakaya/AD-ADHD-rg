@@ -2,23 +2,26 @@
 
 ## Overview
 
-Beyin dokusu referans ağırlıkları kullanılarak FUSION (Gusev et al. 2016) ile iki fenotip (AD, ADHD) için transcriptome-wide association analizi.
+Transcriptome-wide association analysis for two phenotypes (AD, ADHD)
+using FUSION (Gusev et al. 2016) with brain-tissue reference weights.
 
-İki paralel alt analiz:
+Two parallel sub-analyses:
 
-| Alt analiz | Ağırlık türü | Test edilen birim |
+| Sub-analysis | Weight type | Unit tested |
 |---|---|---|
-| expression/ | Gen ifade düzeyi | ~5,400 gen |
-| splicing/ | Alternatif splicing | ~7,700 cluster |
+| `expression/` | Gene expression level | ~5,400 genes |
+| `splicing/` | Alternative splicing | ~7,700 clusters |
 
 ## Key Results
 
-| Analiz | AD significant (FDR<0.05) | ADHD significant (FDR<0.05) | Overlap |
+| Analysis | AD significant (FDR < 0.05) | ADHD significant (FDR < 0.05) | Overlap |
 |---|---|---|---|
 | Expression | 29 | 85 | 1 (MPHOSPH9) |
-| Splicing | 32 cluster (18 gen) | 121 cluster (73 gen) | 1 gen (ARL6IP4) |
+| Splicing | 32 clusters (18 genes) | 121 clusters (73 genes) | 1 gene (ARL6IP4) |
 
-**Ana bulgu:** Hem expression hem splicing düzeyinde AD ve ADHD arasında anlamlı genetik paylaşım bulunamadı. Bu bulgu LDSC (rg=0.11, p=0.63) ile tutarlıdır.
+**Key finding:** No significant genetic sharing between AD and ADHD was
+detected at either the expression or the splicing level. This is
+consistent with LDSC (rg = 0.11, p = 0.63).
 
 ## Directory Structure
 
@@ -51,13 +54,13 @@ Beyin dokusu referans ağırlıkları kullanılarak FUSION (Gusev et al. 2016) i
 ## Requirements
 
 - FUSION (gusevlab/fusion_twas)
-- R >= 4.0 with data.table, ggplot2, ggrepel, ggVennDiagram, UpSetR
+- R ≥ 4.0 with `data.table`, `ggplot2`, `ggrepel`, `ggVennDiagram`, `UpSetR`
 - PLINK 1.9 (for LD reference)
 - 1000 Genomes EUR LD reference
 
 ## Reproducibility
 
-Her alt analiz kendi pipeline'ına sahiptir.
+Each sub-analysis has its own pipeline.
 
 ### Expression
 
@@ -75,11 +78,15 @@ Rscript 06_comparison.R
 
 ```bash
 cd splicing/scripts/
-# Aynı pipeline, splicing weights ile
+# Same pipeline, using splicing weights
 ```
 
 ## Critical Notes
 
-- Turkish locale: Tüm awk komutları LC_ALL=C kullanır
-- FDR calculation: n = sum(!is.na(TWAS.P)) (NA hariç)
-- MHC region: Kompleks LD nedeniyle ayrı analiz edildi (her iki fenotipte 0 anlamlı)
+- **Turkish locale:** all `awk` commands use `LC_ALL=C` to handle decimal
+  separators correctly.
+- **FDR calculation:** `n = sum(!is.na(TWAS.P))` to exclude NA values.
+- **MHC region:** analyzed separately due to complex LD structure
+  (0 significant in both phenotypes).
+
+
