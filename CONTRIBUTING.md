@@ -5,6 +5,7 @@
 - Müberra Karakaya
 - Ebrar Kocaman
 - Yaren Berin Dinç
+- Hüseyin Gedik
 
 ## Branch Strategy
 
