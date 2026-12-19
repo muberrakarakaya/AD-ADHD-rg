@@ -89,8 +89,8 @@ git diff --cached --stat | tail -5
 ```
 
 ## Contact
-
-
+- **Müberra Karakaya** — muberrakarakaya0@gmail.com
+- **GitHub Issues** — for bug reports and feature requests
 ---
 
 *Last updated: 2026-09-14*
