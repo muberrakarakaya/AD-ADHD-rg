@@ -66,7 +66,6 @@ chore(gitignore): exclude .dat intermediate files
 - **R:** Tidyverse style guide
 - **Python:** PEP8
 - **Bash:** Start scripts with `set -e`
-- Comments in English; variable names in English
 - File names use `snake_case` (e.g., `01_data_prep.sh`)
 
 ## Directory Conventions
@@ -91,9 +90,6 @@ git diff --cached --stat | tail -5
 
 ## Contact
 
-- **Daily questions:** [Slack/WhatsApp group]
-- **Code discussions:** GitHub Issues
-- **Weekly meeting:** [day/time]
 
 ---
 
